@@ -1,4 +1,5 @@
-import { goalPlan, progress, stats } from '../logic.js?v=__BUILD__';
+import { daysAgo, goalPlan, progress, stats } from '../logic.js?v=__BUILD__';
+import { showGoalSection } from './reglages.js?v=__BUILD__';
 import { ACHV_FILTERS, closestToUnlock, evaluate, FAMILIES, LEVEL_LABELS, matchesFilter, medalCounts, totalMedals } from '../achievements.js?v=__BUILD__';
 import { activityByDay, breakdown, heatmap, milestones, perWeek, records, releaseTimeline, streaks, weeklyActivity } from '../insights.js?v=__BUILD__';
 import { sagaLabel } from '../phases.js?v=__BUILD__';
@@ -14,13 +15,15 @@ function goalCard(ctx, s) {
   const days = (n) => `${n} jour${n > 1 ? 's' : ''}`;
   let lines;
   if (plan.status === 'done') lines = ['Objectif atteint : tu as tout vu.'];
-  else if (plan.status === 'passed') lines = [`La date est passée depuis ${days(plan.daysLate)}.`, `Il te reste ${hours(plan.remainingMin)} à regarder.`];
+  else if (plan.status === 'passed') lines = [`Date atteinte : ${daysAgo(plan.daysLate)}.`, `Il te reste ${hours(plan.remainingMin)} à regarder.`];
   else if (plan.status === 'unknown') lines = [`Il reste ${days(plan.daysLeft)} : il faut regarder ${per(plan.needWeekMin)} pour tout voir.`, 'Ton rythme apparaît après deux jours d\'utilisation.'];
   else if (plan.status === 'on-track') lines = [`Dans les temps : ton rythme actuel est de ${per(plan.paceWeekMin)}, il en faut ${per(plan.needWeekMin)}.`, `Il reste ${days(plan.daysLeft)}.`];
   else lines = [`En retard : ton rythme actuel est de ${per(plan.paceWeekMin)}, il en faut ${per(plan.needWeekMin)}.`, `Il te manque ${per(plan.needWeekMin - plan.paceWeekMin)}. Il reste ${days(plan.daysLeft)}.`];
   return h('section', { class: `card goal goal-${plan.status}`, 'aria-labelledby': 'p-goal' },
-    h('h3', { id: 'p-goal', text: `Objectif : avant le ${formatShort(goalDate)}` }),
-    lines.map((text, i) => h('p', { class: i === 0 ? 'goal-main' : 'muted t-body-md', text })));
+    h('h3', { id: 'p-goal', text: plan.status === 'passed' ? `Objectif : ${formatShort(goalDate)}` : `Objectif : avant le ${formatShort(goalDate)}` }),
+    lines.map((text, i) => h('p', { class: i === 0 ? 'goal-main' : 'muted t-body-md', text })),
+    // Une date échue ne sert plus à rien : le bouton mène directement au réglage pour en choisir une autre
+    plan.status === 'passed' ? btn({ label: 'Choisir une nouvelle date', variant: 'tonal', key: 'p-goal-new', onclick: () => { showGoalSection(); location.hash = '#reglages'; } }) : null);
 }
 
 const TABS = [['bilan', 'Bilan'], ['rythme', 'Rythme'], ['mcu', 'MCU'], ['succes', 'Succès']];

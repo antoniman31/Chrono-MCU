@@ -1,7 +1,7 @@
 export const VIEW_KEY = 'chrono-mcu:view';
 export const THEMES = ['auto', 'light', 'dark'];
 export const NUDGE_CHOICES = [7, 14, 30, 0]; // jours avant le rappel de sauvegarde ; 0 = jamais
-export const DEFAULT_GOAL = '2026-12-18'; // sortie annoncée d'Avengers : Doomsday
+export const DEFAULT_GOAL = '2027-12-17'; // sortie annoncée d'Avengers : Secret Wars (Doomsday, sorti le 18/12/2026, est échu)
 
 const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(`${s}T00:00:00Z`));
 
@@ -35,7 +35,7 @@ export function normalizeView(saved) {
     // Retour tactile à la coche (vibration + petite animation) ; accueil déjà vu ou ignoré
     feedback: saved?.feedback !== false,
     welcomed: saved?.welcomed === true,
-    // Date cible de l'objectif : Doomsday tant que rien n'est enregistré ; null = objectif retiré par l'utilisateur
+    // Date cible de l'objectif : Secret Wars tant que rien n'est enregistré ; null = objectif retiré par l'utilisateur
     goalDate: saved && 'goalDate' in saved ? (isDay(saved.goalDate) ? saved.goalDate : null) : DEFAULT_GOAL,
   };
   // Succès débloqués : { id: { level 1 à 3, date } } ; absent = jamais calculé (le premier calcul est silencieux), propre à cet appareil

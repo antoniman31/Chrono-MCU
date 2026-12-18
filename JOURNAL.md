@@ -302,3 +302,8 @@ Nouveau champ `disneyPlusDateFr` (films, validé : date valide, jamais avant `re
 ### Le robot trouve la date Disney+ France — 18/12/2026
 
 Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`, entrée FR en abonnement, Disney+ = 337) pour les films sortis sans `disneyPlusDateFr` : si Disney+ apparaît et que le film est sorti en France depuis 456 jours au plus (15 mois), la date du passage est écrite (précision d'un jour) ; sinon le film est listé dans le rapport « Déjà sur Disney+ France, arrivée trop ancienne » sans date devinée. Antoni voulait tous les films sans date : refusé pour les anciens, une date de passage serait fausse (les 24 films déjà en ligne avant aujourd'hui). Mention JustWatch (source des données de plateformes, exigée par TMDB) ajoutée à Réglages › À propos. Non testé en réel : la clé TMDB est absente de cette session, le format de la réponse est testé avec des réponses fictives.
+
+### Objectif échu — 18/12/2026
+- L'objectif par défaut (Doomsday) est tombé le jour de sa sortie : la carte disait « La date est passée depuis 0 jour » sans rien proposer. Elle dit maintenant « Date atteinte : aujourd'hui » (ou « hier », « il y a N jours »), garde l'objectif enregistré et propose un bouton « Choisir une nouvelle date » qui ouvre Réglages › Objectif.
+- Nouveau défaut et raccourci : Secret Wars (17/12/2027). Effet de bord assumé par Antoni : les installations sans date choisie passent d'elles-mêmes de Doomsday à Secret Wars.
+- Tests : `daysAgo` (vu échouer avant, 5 échecs sans le code), valeur par défaut, scénario e2e de la carte échue et du bouton. Rien vérifié sur l'appareil réel.
