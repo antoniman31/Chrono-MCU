@@ -298,3 +298,7 @@ Nouveau champ `disneyPlusDateFr` (films, validé : date valide, jamais avant `re
 ### Dates Disney+ France de 16 films — 18/12/2026
 
 `disneyPlusDateFr` renseigné quand au moins deux sources concordent, sauf trois choisis par Antoni avec une seule source : 12 films du lancement du service, le 07/04/2020 (reporté de quinze jours par rapport au 24/03 annoncé ; listes de lancement de Superpouvoir et Watchama, Gardiens et Monde des ténèbres seulement dans la première), Infinity War le 30/04/2021 (Ayther, une seule source), Deadpool & Wolverine le 25/04/2025, Brave New World le 14/11/2025, Thunderbolts* le 30/01/2026. Les 24 autres films sortis restent vides faute de date publiée ; à remplir à la main (« environ 3 mois après » ou « 36 mois » ne sont pas des dates).
+
+### Rapport du robot : date Disney+ à compléter — 18/12/2026
+
+Quand le robot passe un film en « sorti », son rapport (donc la PR) ajoute la section « À compléter à la main : date Disney+ France (`disneyPlusDateFr`) » avec la liste des films concernés : la date de mise en ligne Disney+ ne vient d'aucune source fiable, elle n'est jamais devinée. Test vu échouer avant.

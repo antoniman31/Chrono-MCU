@@ -100,6 +100,9 @@ export function newSeasons(catalog, tvEpisodesByShow, today) {
 export function renderReport({ promoted, pending, drafts, seasons, skipped }) {
   const lines = ['# Synchronisation du catalogue', ''];
   if (promoted.length) lines.push('## Titres passés de « à venir » à sortis', ...promoted.map((t) => `- ${t.title} : ${t.type === 'film' ? `${t.runtimeMin} min` : `${t.episodes.length} épisode(s)`}, marqué « à vérifier »`), '');
+  // La date de mise en ligne Disney+ France ne vient d'aucune source fiable : elle se saisit à la main (champ disneyPlusDateFr), jamais devinée
+  const films = promoted.filter((t) => t.type === 'film');
+  if (films.length) lines.push('## À compléter à la main : date Disney+ France (`disneyPlusDateFr`)', ...films.map((t) => `- ${t.title}`), '');
   if (pending.length) lines.push('## Sortis, mais pas encore de données (réessai au prochain passage)', ...pending.map((t) => `- ${t}`), '');
   if (drafts.length) lines.push('## Nouveaux titres ajoutés comme brouillons « à venir »', ...drafts.map((t) => `- ${t.title} (${t.type === 'film' ? 'film' : 'série'}, ${t.releaseDate}) : ordre chronologique à placer, phase ${t.phase} par défaut, scènes post-générique et personnages à compléter`), '');
   if (seasons.length) lines.push('## Nouvelles saisons à ajouter à la main', ...seasons.map((s) => `- ${s.show}, saison ${s.season} : ${s.episodes} épisode(s) du ${s.first} au ${s.last}`), '');

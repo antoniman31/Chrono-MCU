@@ -91,4 +91,6 @@ test('rapport', () => {
   assert.match(renderReport({ promoted: [], pending: [], drafts: [], seasons: [], skipped: [] }), /Rien à signaler/);
   const text = renderReport({ promoted: [film({ runtimeMin: 120 })], pending: ['B'], drafts: [film({ id: 'n', title: 'N' })], seasons: [{ show: 'S', season: 2, first: '2026-12-01', last: '2026-12-08', episodes: 8 }], skipped: ['x'] });
   for (const part of ['A : 120 min', 'B', 'N (film', 'S, saison 2', 'x']) assert.ok(text.includes(part), part);
+  assert.match(text, /## À compléter à la main : date Disney\+ France[^\n]*\n- A\n/, 'un film promu demande sa date Disney+');
+  assert.ok(!renderReport({ promoted: [], pending: ['B'], drafts: [], seasons: [], skipped: [] }).includes('Disney+'), 'rien à compléter sans film promu');
 });
