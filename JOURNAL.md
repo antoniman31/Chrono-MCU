@@ -319,3 +319,8 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Avengers : Endgame 27/04/2022 : AlloCiné (article du 22/04/2022) contre 08/04/2022 sur TMDB ; arbitrage d'Antoni sur AlloCiné.
 - Laissés vides : Wakanda Forever (TMDB 12/04/2024 contre Sortiraparis 01/06/2025), Iron Man (promesse du 10/05/2024, droits temporaires), Black Widow (article au jour de semaine incohérent), et sans aucune source : Gardiens Vol. 2, Black Panther, Thor : Ragnarok, Ant-Man et la Guêpe, Shang-Chi, Les Éternels, Far From Home, No Way Home, The Marvels. Brand New Day et Doomsday reviennent au robot.
 - TMDB est une base de contributeurs : ses dates seules sont des pistes, d'où la mention ci-dessus. Rien vérifié sur l'appareil réel.
+
+### Icônes en Material Symbols arrondis — 18/12/2026
+- Audit des règles du 03/12 : les 22 symboles du sprite d'`index.html` étaient les Material Icons de base (angles droits), alors que la règle « Design » impose la variante arrondie des Material Symbols.
+- Remplacés par les tracés de `google/material-design-icons` (dossier `materialsymbolsrounded`, Apache 2.0, poids 400, sans remplissage), recopiés tels quels : aucune dépendance ajoutée, aucune requête réseau. Le `viewBox` passe de `0 0 24 24` à `0 -960 960 960`, la CSS ne change pas.
+- Test `tests/icons.test.js` (vu échouer avant) : tout le sprite est en `0 -960 960 960`, tout identifiant utilisé par l'appli existe. Contrôle visuel de l'accueil et de Réglages en local ; rien vérifié sur l'appareil réel.
