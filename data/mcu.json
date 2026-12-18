@@ -2554,9 +2554,15 @@
     "releaseDate": "2026-12-18",
     "releaseDateFr": "2026-12-16",
     "chronoOrder": 68,
-    "runtimeMin": 165,
+    "runtimeMin": 151,
+    "postCredits": [
+      "mid",
+      "end"
+    ],
     "heroes": [
-      "avengers"
+      "avengers",
+      "thor",
+      "captain-america"
     ],
     "tmdbId": 1003596,
     "poster": "/cCUxE6EJ9zi1YfdsxU8rWLgqQnN.jpg",

@@ -284,3 +284,9 @@ Après #115, la PR du robot de catalogue (#114) restait rouge : elle passe Dooms
 ### Passage quotidien du robot, date de sortie en France — 18/12/2026
 
 Doomsday est sorti en France le 16/12 mais n'est passé en « sorti » que le 18 (lancement manuel) : le robot ne tournait que le 1er du mois et comparait la date du catalogue (18/12, annonce américaine). `dueUpcoming` accepte maintenant les dates de France de TMDB (lues pour chaque film à venir avec un `tmdbId`) et retient la plus tôt ; le workflow ajoute un cron quotidien `--due-only` qui ne fait que promouvoir les sorties (ni annonces, ni affiches, ni TVmaze) et ne crée pas de PR tant qu'une PR du robot est ouverte. Le test sur `dueUpcoming` a été vu échouer avant le correctif. Non vérifié ici : le workflow n'a pas tourné pour de vrai (clé TMDB absente de cette session), premier essai au prochain cron ou à la main.
+
+### Fiche de Doomsday complétée — 18/12/2026
+
+Après la promotion par le robot (#114) : `postCredits` `["mid", "end"]` (deux scènes ; celle de fin n'est visible qu'en séances Infinity Vision, annonce de Disney du 15/12/2026), durée 151 min au lieu des 165 min de TMDB (le classement britannique donne 151 min ; Marvel et Joe Russo parlent d'environ 2 h 30 ; les sources se contredisent, à confirmer à ta séance), `heroes` : avengers, thor, captain-america (les Quatre Fantastiques et les X-Men n'ont pas de catégorie dans le catalogue). Reste `verified: false` jusqu'à une vérification sur place ; `chronoOrder` 68 inchangé.
+
+Correction après la CI de la fiche de Doomsday : avec ses trois badges (« à vérifier », mi-générique, post-générique) et une police plus large que Roboto, la carte de la liste montait à 146 px au lieu de 144 (texte : titre sur 2 lignes + 3 rangées de badges + marges de 8 px). Reproduit en local avec DejaVu Sans à la place de Roboto (146 px), puis 144 px après avoir ramené la marge verticale du texte de 8 à 4 px (`.item-text`, `css/style.css`).
