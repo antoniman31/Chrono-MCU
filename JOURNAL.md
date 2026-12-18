@@ -329,3 +329,6 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Audit des règles du 03/12 (mode autonome d'une PWA) : le manifeste n'avait ni raccourcis ni captures. Ajoutés : appui long sur l'icône → Progression ou Réglages ; trois captures étroites (À voir sombre, fiche, Progression) pour l'aperçu d'installation d'Android.
 - Les captures sont celles du README (`npm run screenshots`, 780 × 1688, mesurées), copiées au déploiement sous `captures/` par `pages.yml` : pas de doublon dans le dépôt. Pas d'`orientation` (portrait et paysage servent), pas de capture large (aucune n'existe).
 - Test `tests/pwa.test.js` (vu échouer avant) : raccourcis dans la portée, captures présentes avec leur vraie taille, copie au déploiement. Rien vérifié sur l'appareil réel.
+
+### The Marvels sur Disney+ France — 18/12/2026
+- `disneyPlusDateFr` de The Marvels : 11/04/2025. Source unique : Dexerto (« disponible à partir du 11 avril 2025 », page mise à jour le 09/04/2025, ce qui est antérieur à la date annoncée). Cohérent avec les 17 mois de la chronologie des médias après la sortie du 08/11/2023, mais non recoupé : Antoni a accepté de l'écrire avec cette mention. Rien vérifié sur l'appareil réel.
