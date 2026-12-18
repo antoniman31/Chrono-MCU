@@ -10,6 +10,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 1,
     "runtimeMin": 124,
+    "ageRating": "12",
     "postCredits": [
       "end"
     ],
@@ -33,6 +34,7 @@
     "disneyPlusDateFr": "2022-03-04",
     "chronoOrder": 2,
     "runtimeMin": 124,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -56,6 +58,7 @@
     "releaseDateFr": "2008-04-30",
     "chronoOrder": 3,
     "runtimeMin": 126,
+    "ageRating": "12",
     "postCredits": [
       "end"
     ],
@@ -79,6 +82,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 4,
     "runtimeMin": 125,
+    "ageRating": "12",
     "postCredits": [
       "end"
     ],
@@ -102,6 +106,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 5,
     "runtimeMin": 114,
+    "ageRating": "12",
     "postCredits": [
       "end"
     ],
@@ -126,6 +131,7 @@
     "disneyPlusDateFr": "2022-05-13",
     "chronoOrder": 6,
     "runtimeMin": 112,
+    "ageRating": "12",
     "postCredits": [],
     "heroes": [
       "hulk"
@@ -147,6 +153,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 7,
     "runtimeMin": 143,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -178,6 +185,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 8,
     "runtimeMin": 112,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -203,6 +211,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 9,
     "runtimeMin": 130,
+    "ageRating": "12",
     "postCredits": [
       "end"
     ],
@@ -226,6 +235,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 10,
     "runtimeMin": 136,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -252,6 +262,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 11,
     "runtimeMin": 122,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -275,6 +286,7 @@
     "releaseDateFr": "2017-04-26",
     "chronoOrder": 12,
     "runtimeMin": 136,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -409,6 +421,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 15,
     "runtimeMin": 141,
+    "ageRating": "12",
     "postCredits": [
       "mid"
     ],
@@ -439,6 +452,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 16,
     "runtimeMin": 117,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -463,6 +477,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 17,
     "runtimeMin": 147,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -493,6 +508,7 @@
     "releaseDateFr": "2021-07-07",
     "chronoOrder": 18,
     "runtimeMin": 134,
+    "ageRating": "TP",
     "postCredits": [
       "end"
     ],
@@ -515,6 +531,7 @@
     "releaseDateFr": "2018-02-14",
     "chronoOrder": 19,
     "runtimeMin": 134,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -539,6 +556,7 @@
     "disneyPlusDateFr": "2022-06-17",
     "chronoOrder": 20,
     "runtimeMin": 133,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -563,6 +581,7 @@
     "disneyPlusDateFr": "2020-04-07",
     "chronoOrder": 21,
     "runtimeMin": 115,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -586,6 +605,7 @@
     "releaseDateFr": "2017-10-25",
     "chronoOrder": 22,
     "runtimeMin": 130,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -611,6 +631,7 @@
     "releaseDateFr": "2018-07-18",
     "chronoOrder": 23,
     "runtimeMin": 118,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -635,6 +656,7 @@
     "disneyPlusDateFr": "2021-04-30",
     "chronoOrder": 24,
     "runtimeMin": 149,
+    "ageRating": "TP",
     "postCredits": [
       "end"
     ],
@@ -667,6 +689,7 @@
     "disneyPlusDateFr": "2022-04-27",
     "chronoOrder": 25,
     "runtimeMin": 181,
+    "ageRating": "12",
     "postCredits": [],
     "versions": [
       {
@@ -708,6 +731,7 @@
     "saga": "multiverse",
     "releaseDate": "2021-06-09",
     "chronoOrder": 26,
+    "ageRating": "12",
     "heroes": [
       "loki"
     ],
@@ -769,6 +793,7 @@
     "saga": "multiverse",
     "releaseDate": "2023-10-05",
     "chronoOrder": 27,
+    "ageRating": "12",
     "heroes": [
       "loki"
     ],
@@ -828,6 +853,7 @@
     "saga": "multiverse",
     "releaseDate": "2021-08-11",
     "chronoOrder": 28,
+    "ageRating": "12",
     "altUniverse": true,
     "tmdbId": 91363,
     "tvmazeId": 41750,
@@ -909,6 +935,7 @@
     "saga": "multiverse",
     "releaseDate": "2023-12-22",
     "chronoOrder": 29,
+    "ageRating": "12",
     "altUniverse": true,
     "tmdbId": 91363,
     "tvmazeId": 41750,
@@ -990,6 +1017,7 @@
     "saga": "multiverse",
     "releaseDate": "2024-12-22",
     "chronoOrder": 30,
+    "ageRating": "12",
     "altUniverse": true,
     "tmdbId": 91363,
     "tvmazeId": 41750,
@@ -1064,6 +1092,7 @@
     "saga": "multiverse",
     "releaseDate": "2021-01-15",
     "chronoOrder": 31,
+    "ageRating": "12",
     "heroes": [
       "scarlet-witch"
     ],
@@ -1149,6 +1178,7 @@
     "releaseDateFr": "2021-09-01",
     "chronoOrder": 32,
     "runtimeMin": 132,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -1170,6 +1200,7 @@
     "saga": "multiverse",
     "releaseDate": "2021-03-19",
     "chronoOrder": 33,
+    "ageRating": "12",
     "heroes": [
       "bucky-barnes"
     ],
@@ -1234,6 +1265,7 @@
     "releaseDateFr": "2019-07-03",
     "chronoOrder": 34,
     "runtimeMin": 129,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -1257,6 +1289,7 @@
     "releaseDateFr": "2021-11-03",
     "chronoOrder": 35,
     "runtimeMin": 156,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -1280,6 +1313,7 @@
     "releaseDateFr": "2021-12-15",
     "chronoOrder": 36,
     "runtimeMin": 148,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -1305,6 +1339,7 @@
     "disneyPlusDateFr": "2024-03-08",
     "chronoOrder": 37,
     "runtimeMin": 126,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -1327,6 +1362,7 @@
     "saga": "multiverse",
     "releaseDate": "2021-11-24",
     "chronoOrder": 38,
+    "ageRating": "12",
     "heroes": [
       "hawkeye"
     ],
@@ -1389,6 +1425,7 @@
     "saga": "multiverse",
     "releaseDate": "2022-03-30",
     "chronoOrder": 39,
+    "ageRating": "16",
     "heroes": [
       "moon-knight"
     ],
@@ -1453,6 +1490,7 @@
     "releaseDateFr": "2022-11-09",
     "chronoOrder": 40,
     "runtimeMin": 161,
+    "ageRating": "12",
     "postCredits": [
       "mid"
     ],
@@ -1473,6 +1511,7 @@
     "saga": "multiverse",
     "releaseDate": "2024-01-09",
     "chronoOrder": 41,
+    "ageRating": "16",
     "heroes": [
       "echo"
     ],
@@ -1523,6 +1562,7 @@
     "saga": "multiverse",
     "releaseDate": "2022-08-18",
     "chronoOrder": 42,
+    "ageRating": "12",
     "heroes": [
       "she-hulk"
     ],
@@ -1671,6 +1711,7 @@
     "disneyPlusDateFr": "2023-12-15",
     "chronoOrder": 44,
     "runtimeMin": 119,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -1692,6 +1733,7 @@
     "saga": "multiverse",
     "releaseDate": "2025-06-24",
     "chronoOrder": 45,
+    "ageRating": "12",
     "heroes": [
       "ironheart"
     ],
@@ -1756,6 +1798,7 @@
     "disneyPlusDateFr": "2022-10-07",
     "chronoOrder": 46,
     "runtimeMin": 53,
+    "ageRating": "16",
     "postCredits": [],
     "heroes": [
       "werewolf"
@@ -1776,6 +1819,7 @@
     "disneyPlusDateFr": "2022-11-25",
     "chronoOrder": 47,
     "runtimeMin": 42,
+    "ageRating": "12",
     "postCredits": [
       "end"
     ],
@@ -1799,6 +1843,7 @@
     "disneyPlusDateFr": "2024-07-19",
     "chronoOrder": 48,
     "runtimeMin": 124,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -1823,6 +1868,7 @@
     "disneyPlusDateFr": "2024-10-04",
     "chronoOrder": 49,
     "runtimeMin": 150,
+    "ageRating": "12",
     "postCredits": [
       "mid",
       "end"
@@ -1844,6 +1890,7 @@
     "saga": "multiverse",
     "releaseDate": "2023-06-21",
     "chronoOrder": 50,
+    "ageRating": "16",
     "tmdbId": 114472,
     "tvmazeId": 52352,
     "poster": "/AbqvJTbFEOmL8vHk54lVolqQg8Y.jpg",
@@ -1906,6 +1953,7 @@
     "disneyPlusDateFr": "2025-04-11",
     "chronoOrder": 51,
     "runtimeMin": 105,
+    "ageRating": "TP",
     "postCredits": [
       "mid"
     ],
@@ -1929,6 +1977,7 @@
     "disneyPlusDateFr": "2025-04-25",
     "chronoOrder": 54,
     "runtimeMin": 128,
+    "ageRating": "12",
     "postCredits": [
       "end"
     ],
@@ -1949,6 +1998,7 @@
     "saga": "multiverse",
     "releaseDate": "2024-09-18",
     "chronoOrder": 55,
+    "ageRating": "12",
     "heroes": [
       "agatha"
     ],
@@ -2035,6 +2085,7 @@
     "disneyPlusDateFr": "2025-11-14",
     "chronoOrder": 56,
     "runtimeMin": 118,
+    "ageRating": "TP",
     "postCredits": [
       "end"
     ],
@@ -2055,6 +2106,7 @@
     "saga": "multiverse",
     "releaseDate": "2025-03-04",
     "chronoOrder": 57,
+    "ageRating": "18",
     "heroes": [
       "daredevil"
     ],
@@ -2141,6 +2193,7 @@
     "disneyPlusDateFr": "2026-01-30",
     "chronoOrder": 58,
     "runtimeMin": 127,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -2165,6 +2218,7 @@
     "disneyPlusDateFr": "2026-04-23",
     "chronoOrder": 59,
     "runtimeMin": 114,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -2186,6 +2240,7 @@
     "saga": "multiverse",
     "releaseDate": "2025-08-01",
     "chronoOrder": 60,
+    "ageRating": "12",
     "tmdbId": 241388,
     "tvmazeId": 73415,
     "poster": "/yuOfb1MgnaGPa4guzV0n1IFYVGN.jpg",
@@ -2231,6 +2286,7 @@
     "saga": "multiverse",
     "releaseDate": "2025-09-24",
     "chronoOrder": 61,
+    "ageRating": "16",
     "altUniverse": true,
     "tmdbId": 138505,
     "tvmazeId": 58949,
@@ -2273,6 +2329,7 @@
     "saga": "multiverse",
     "releaseDate": "2025-01-29",
     "chronoOrder": 62,
+    "ageRating": "12",
     "altUniverse": true,
     "heroes": [
       "spider-man"
@@ -2364,6 +2421,7 @@
     "saga": "multiverse",
     "releaseDate": "2026-01-27",
     "chronoOrder": 63,
+    "ageRating": "12",
     "heroes": [
       "wonder-man"
     ],
@@ -2434,6 +2492,7 @@
     "saga": "multiverse",
     "releaseDate": "2026-03-24",
     "chronoOrder": 64,
+    "ageRating": "18",
     "heroes": [
       "daredevil"
     ],
@@ -2511,6 +2570,7 @@
     "disneyPlusDateFr": "2026-05-12",
     "chronoOrder": 65,
     "runtimeMin": 51,
+    "ageRating": "16",
     "postCredits": [],
     "heroes": [
       "punisher"
@@ -2531,6 +2591,7 @@
     "releaseDateFr": "2026-07-29",
     "chronoOrder": 66,
     "runtimeMin": 145,
+    "ageRating": "TP",
     "postCredits": [
       "end"
     ],
@@ -2620,6 +2681,7 @@
     "releaseDateFr": "2026-12-16",
     "chronoOrder": 68,
     "runtimeMin": 151,
+    "ageRating": "TP",
     "postCredits": [
       "mid",
       "end"
@@ -2664,6 +2726,7 @@
     "disneyPlusDateFr": "2021-02-23",
     "chronoOrder": 52,
     "runtimeMin": 108,
+    "ageRating": "16",
     "postCredits": [
       "end"
     ],
@@ -2688,6 +2751,7 @@
     "disneyPlusDateFr": "2021-05-21",
     "chronoOrder": 53,
     "runtimeMin": 119,
+    "ageRating": "16",
     "postCredits": [
       "mid"
     ],
@@ -2709,6 +2773,7 @@
     "saga": "multiverse",
     "releaseDate": "2027-01-13",
     "chronoOrder": 70,
+    "ageRating": "12",
     "upcoming": true,
     "heroes": [
       "spider-man"
