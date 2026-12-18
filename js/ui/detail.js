@@ -3,7 +3,7 @@ import { categoryLabel, ignoreInfo } from '../categories.js?v=__BUILD__';
 import { formatShort, h, icon, hours, today } from './dom.js?v=__BUILD__';
 import { btn, checkbox, posterImg, titleBadges } from './parts.js?v=__BUILD__';
 import { attachPageSwipe, attachSwipe, swipeBackground } from './swipe.js?v=__BUILD__';
-import { isReleased } from '../logic.js?v=__BUILD__';
+import { isReleased, releaseDay } from '../logic.js?v=__BUILD__';
 import { hasSpoilers, hideEpisodeTitle, hideSummary } from '../spoilers.js?v=__BUILD__';
 
 // Mode sans spoiler : titres dont les spoilers sont affichés dans la fiche (jusqu'au rechargement) et résumés dépliés (« Voir plus »)
@@ -17,7 +17,7 @@ function episodeName(ctx, t, e) {
   return [`Ép. ${e.n} — `, h('span', { class: 'spoiler-blur', 'aria-hidden': 'true', text: name }), h('span', { class: 'sr-only', text: 'titre masqué' })];
 }
 
-export const filmDate = (t) => t.releaseDateFr ?? t.releaseDate;
+export const filmDate = releaseDay;
 
 export function metaLine(t) {
   const year = t.releaseDate.slice(0, 4);
