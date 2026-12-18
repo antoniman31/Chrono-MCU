@@ -30,6 +30,7 @@
     "saga": "infinity",
     "releaseDate": "2019-03-08",
     "releaseDateFr": "2019-03-06",
+    "disneyPlusDateFr": "2022-03-04",
     "chronoOrder": 2,
     "runtimeMin": 124,
     "postCredits": [
@@ -122,6 +123,7 @@
     "saga": "infinity",
     "releaseDate": "2008-06-13",
     "releaseDateFr": "2008-07-23",
+    "disneyPlusDateFr": "2022-05-13",
     "chronoOrder": 6,
     "runtimeMin": 112,
     "postCredits": [],
@@ -534,6 +536,7 @@
     "saga": "infinity",
     "releaseDate": "2017-07-07",
     "releaseDateFr": "2017-07-12",
+    "disneyPlusDateFr": "2022-06-17",
     "chronoOrder": 20,
     "runtimeMin": 133,
     "postCredits": [
@@ -661,6 +664,7 @@
     "saga": "infinity",
     "releaseDate": "2019-04-26",
     "releaseDateFr": "2019-04-24",
+    "disneyPlusDateFr": "2022-04-27",
     "chronoOrder": 25,
     "runtimeMin": 181,
     "postCredits": [],
@@ -1298,6 +1302,7 @@
     "saga": "multiverse",
     "releaseDate": "2022-05-06",
     "releaseDateFr": "2022-05-04",
+    "disneyPlusDateFr": "2024-03-08",
     "chronoOrder": 37,
     "runtimeMin": 126,
     "postCredits": [
@@ -1663,6 +1668,7 @@
     "saga": "multiverse",
     "releaseDate": "2022-07-08",
     "releaseDateFr": "2022-07-13",
+    "disneyPlusDateFr": "2023-12-15",
     "chronoOrder": 44,
     "runtimeMin": 119,
     "postCredits": [
@@ -1790,6 +1796,7 @@
     "saga": "multiverse",
     "releaseDate": "2023-02-17",
     "releaseDateFr": "2023-02-15",
+    "disneyPlusDateFr": "2024-07-19",
     "chronoOrder": 48,
     "runtimeMin": 124,
     "postCredits": [
@@ -1813,6 +1820,7 @@
     "saga": "multiverse",
     "releaseDate": "2023-05-05",
     "releaseDateFr": "2023-05-03",
+    "disneyPlusDateFr": "2024-10-04",
     "chronoOrder": 49,
     "runtimeMin": 150,
     "postCredits": [
@@ -2153,6 +2161,7 @@
     "saga": "multiverse",
     "releaseDate": "2025-07-25",
     "releaseDateFr": "2025-07-23",
+    "disneyPlusDateFr": "2026-04-23",
     "chronoOrder": 59,
     "runtimeMin": 114,
     "postCredits": [
@@ -2651,6 +2660,7 @@
     "saga": "infinity",
     "releaseDate": "2016-02-12",
     "releaseDateFr": "2016-02-10",
+    "disneyPlusDateFr": "2021-02-23",
     "chronoOrder": 52,
     "runtimeMin": 108,
     "postCredits": [
@@ -2674,6 +2684,7 @@
     "saga": "infinity",
     "releaseDate": "2018-05-18",
     "releaseDateFr": "2018-05-16",
+    "disneyPlusDateFr": "2021-05-21",
     "chronoOrder": 53,
     "runtimeMin": 119,
     "postCredits": [
