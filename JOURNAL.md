@@ -338,3 +338,8 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - 65 titres renseignés ; sans classification chez TMDB, donc sans champ : I Am Groot (saisons 1 et 2), Miss Marvel, VisionQuest, Avengers : Secret Wars.
 - Le robot enregistre la classification d'un film qu'il promeut ; elle reste `verified: false` comme le reste de la fiche. Valeur inconnue refusée par `npm run validate`.
 - Test `tests/age-rating.test.js` (vu échouer avant : l'export `ageLabel` n'existait pas).
+
+### Alerte du robot sur les scènes de générique — 18/12/2026
+- Au passage complet (pas au passage quotidien), le robot lit les mots-clés TMDB de chaque film sorti (`duringcreditsstinger` = milieu, `aftercreditsstinger` = fin) et liste dans son rapport les films dont les scènes diffèrent de `postCredits`. Il n'écrit rien : les mots-clés sont des données de contributeurs.
+- Écarts connus au 18/12/2026 (lecture manuelle, pas relancée par le robot) : Les Éternels, The Marvels, les deux Deadpool et Deadpool & Wolverine ; Doomsday n'a aucun mot-clé chez TMDB.
+- Test dans `tests/sync-catalog.test.js` (vu échouer avant : exports absents).
