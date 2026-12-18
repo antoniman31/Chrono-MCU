@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { disneyPlusVerdict, dueUpcoming, needDisneyPlus, newCandidates, onDisneyPlus, newSeasons, promoteFilm, promoteSeries, renderReport, slugify } from '../scripts/sync-catalog.mjs';
+import { creditsDiffs, creditsFromKeywords, disneyPlusVerdict, dueUpcoming, needDisneyPlus, newCandidates, onDisneyPlus, newSeasons, promoteFilm, promoteSeries, renderReport, slugify } from '../scripts/sync-catalog.mjs';
 import { validate } from '../scripts/validate-data.mjs';
 
 const film = (extra) => ({ id: 'a', title: 'A', type: 'film', phase: 6, saga: 'multiverse', releaseDate: '2026-10-01', chronoOrder: 1, verified: false, ...extra });
@@ -109,4 +109,15 @@ test('Disney+ France : détection, films surveillés, date écrite seulement pou
   assert.equal(disneyPlusVerdict(sans, '2026-12-18'), 'write', '12 mois après : récent');
   assert.equal(disneyPlusVerdict(film({ releaseDateFr: '2019-04-24' }), '2026-12-18'), 'manual', 'vieux film : on ne devine pas');
   assert.equal(disneyPlusVerdict(film({ releaseDateFr: '2025-09-18' }), '2026-12-18'), 'write', 'limite des 15 mois : 456 jours inclus');
+});
+
+test('générique : mots-clés TMDB lus, écarts avec le catalogue signalés sans rien modifier', () => {
+  assert.deepEqual(creditsFromKeywords({ keywords: [{ name: 'aftercreditsstinger' }, { name: 'duringcreditsstinger' }, { name: 'sequel' }] }), ['mid', 'end']);
+  assert.deepEqual(creditsFromKeywords({ keywords: [] }), []);
+  const cat = [film({ id: 'a', title: 'A', postCredits: ['mid', 'end'] }), film({ id: 'b', title: 'B', postCredits: ['end'] }), film({ id: 'c', title: 'C' }), film({ id: 'd', title: 'D', upcoming: true })];
+  const diffs = creditsDiffs(cat, { a: ['end', 'mid'], b: ['mid', 'end'], c: [], d: ['end'] });
+  assert.deepEqual(diffs.map((d) => d.title), ['B'], 'ordre sans importance, film sans scène = aucune, film à venir ignoré');
+  const text = renderReport({ promoted: [], pending: [], drafts: [], seasons: [], skipped: [], credits: diffs });
+  assert.match(text, /B : catalogue fin, TMDB milieu \+ fin/);
+  assert.equal(cat[1].postCredits.length, 1, 'catalogue inchangé');
 });

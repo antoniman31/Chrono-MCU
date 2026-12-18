@@ -112,11 +112,26 @@ export function newSeasons(catalog, tvEpisodesByShow, today) {
   return found;
 }
 
-export function renderReport({ promoted, pending, drafts, seasons, skipped, disney = { found: [], manual: [] } }) {
+// Scènes de générique d'après les mots-clés TMDB (« duringcreditsstinger » = au milieu, « aftercreditsstinger » = à la fin).
+// Données de contributeurs : jamais écrites dans le catalogue, seulement comparées pour alerter.
+export const creditsFromKeywords = (res) => {
+  const names = new Set((res?.keywords ?? []).map((k) => k.name));
+  return [names.has('duringcreditsstinger') && 'mid', names.has('aftercreditsstinger') && 'end'].filter(Boolean);
+};
+
+export const creditsDiffs = (catalog, tmdbCredits) => catalog
+  .filter((t) => t.type === 'film' && !t.upcoming && tmdbCredits[t.id])
+  .map((t) => ({ title: t.title, ours: t.postCredits ?? [], tmdb: tmdbCredits[t.id] }))
+  .filter((d) => d.ours.length !== d.tmdb.length || d.ours.some((c) => !d.tmdb.includes(c)));
+
+const creditsText = (c) => (c.length ? c.map((x) => (x === 'mid' ? 'milieu' : 'fin')).join(' + ') : 'aucune');
+
+export function renderReport({ promoted, pending, drafts, seasons, skipped, disney = { found: [], manual: [] }, credits = [] }) {
   const lines = ['# Synchronisation du catalogue', ''];
   if (promoted.length) lines.push('## Titres passés de « à venir » à sortis', ...promoted.map((t) => `- ${t.title} : ${t.type === 'film' ? `${t.runtimeMin} min` : `${t.episodes.length} épisode(s)`}, marqué « à vérifier »`), '');
   if (disney.found.length) lines.push('## Arrivés sur Disney+ France (date du passage du robot)', ...disney.found.map((t) => `- ${t.title} : ${t.disneyPlusDateFr}`), '');
   if (disney.manual.length) lines.push('## Déjà sur Disney+ France, arrivée trop ancienne pour la deviner : date à saisir à la main (`disneyPlusDateFr`)', ...disney.manual.map((t) => `- ${t.title}`), '');
+  if (credits.length) lines.push('## Scènes de générique : TMDB et le catalogue diffèrent (à vérifier à la main, rien n\'est modifié)', ...credits.map((d) => `- ${d.title} : catalogue ${creditsText(d.ours)}, TMDB ${creditsText(d.tmdb)}`), '');
   if (pending.length) lines.push('## Sortis, mais pas encore de données (réessai au prochain passage)', ...pending.map((t) => `- ${t}`), '');
   if (drafts.length) lines.push('## Nouveaux titres ajoutés comme brouillons « à venir »', ...drafts.map((t) => `- ${t.title} (${t.type === 'film' ? 'film' : 'série'}, ${t.releaseDate}) : ordre chronologique à placer, phase ${t.phase} par défaut, scènes post-générique et personnages à compléter`), '');
   if (seasons.length) lines.push('## Nouvelles saisons à ajouter à la main', ...seasons.map((s) => `- ${s.show}, saison ${s.season} : ${s.episodes} épisode(s) du ${s.first} au ${s.last}`), '');
@@ -155,7 +170,7 @@ async function main() {
   const ignorePath = new URL('../data/sync-ignore.json', import.meta.url);
   const catalog = JSON.parse(readFileSync(path, 'utf8'));
   const ignored = existsSync(ignorePath) ? JSON.parse(readFileSync(ignorePath, 'utf8')).tmdbIds ?? [] : [];
-  const report = { promoted: [], pending: [], drafts: [], seasons: [], skipped: [], disney: { found: [], manual: [] } };
+  const report = { promoted: [], pending: [], drafts: [], seasons: [], skipped: [], disney: { found: [], manual: [] }, credits: [] };
 
   // 0. Date de sortie en France des films encore à venir (TMDB) : un film peut sortir chez nous avant la date du catalogue
   const frDates = {};
@@ -184,6 +199,15 @@ async function main() {
     } catch (e) {
       report.skipped.push(`${due.title} : ${e.message}`);
     }
+  }
+
+  // 1 ter. Scènes de générique : comparaison avec TMDB, au passage complet seulement (un appel par film)
+  if (!dueOnly && key) {
+    const tmdbCredits = {};
+    for (const t of catalog.filter((x) => x.type === 'film' && !x.upcoming && x.tmdbId)) {
+      try { tmdbCredits[t.id] = creditsFromKeywords(await tmdb(`/movie/${t.tmdbId}/keywords`, {}, key)); } catch (e) { report.skipped.push(`${t.title} : mots-clés de générique illisibles (${e.message})`); }
+    }
+    report.credits = creditsDiffs(catalog, tmdbCredits);
   }
 
   // 1 bis. Films sortis : Disney+ propose-t-il désormais le film en France ?
