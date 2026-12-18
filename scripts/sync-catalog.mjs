@@ -16,6 +16,9 @@ const MARVEL_ANIMATION = '2301';
 const DOCUMENTARY = 99;
 const NOT_A_TITLE = /making[- ]?of|assembled|podcast|behind the scenes|documentary|featurette|rassemblement|coulisses|special presentation/i;
 const RECENT_DAYS = 60;
+const DISNEY_PLUS = 337; // identifiant de Disney+ chez TMDB (données de plateformes : JustWatch)
+// Au-delà de 15 mois après la sortie en salle (les 9 mois de la chronologie des médias, avec de la marge), un film déjà sur Disney+ y est peut-être depuis longtemps : on ne devine pas sa date
+const DISNEY_PLUS_WINDOW_DAYS = 456;
 const HORIZON_DAYS = 548; // au-delà (≈ 18 mois), les annonces TMDB sont surtout des placeholders
 const PLACEHOLDER = /^(untitled|sans titre)\b/i;
 
@@ -26,6 +29,17 @@ const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400
 // Titres « à venir » dont la date de sortie est arrivée. frDates : date de sortie en France par id (TMDB) ; un film sort parfois chez nous
 // avant la date annoncée au catalogue (Doomsday : 16/12 en France pour le 18/12), et c'est la date de France qui compte pour Antoni.
 export const dueUpcoming = (catalog, today, frDates = {}) => catalog.filter((t) => t.upcoming && (frDates[t.id] && frDates[t.id] < t.releaseDate ? frDates[t.id] : t.releaseDate) <= today);
+
+const daysBetween = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
+
+// Disney+ figure-t-il parmi les abonnements en France ? (réponse de /movie/{id}/watch/providers)
+export const onDisneyPlus = (providers) => (providers?.results?.FR?.flatrate ?? []).some((p) => p.provider_id === DISNEY_PLUS);
+
+// Films sortis sans date Disney+ : ceux dont on surveille l'arrivée (les films sortis seulement sur Disney+ ont déjà leur date)
+export const needDisneyPlus = (catalog) => catalog.filter((t) => t.type === 'film' && !t.upcoming && t.tmdbId && !t.disneyPlusDateFr && t.releaseDateFr);
+
+// Un film apparu sur Disney+ : récent, la date du passage est la date d'arrivée (le robot passe chaque jour) ; ancien, il y était peut-être déjà, on ne devine pas
+export const disneyPlusVerdict = (film, today) => (daysBetween(film.releaseDateFr, today) <= DISNEY_PLUS_WINDOW_DAYS ? 'write' : 'manual');
 
 // Film sorti : durée, date en France, retire « à venir ». Null tant que TMDB n'a pas de durée (on réessaiera au prochain passage).
 export function promoteFilm(t, info, frDate) {
@@ -97,12 +111,11 @@ export function newSeasons(catalog, tvEpisodesByShow, today) {
   return found;
 }
 
-export function renderReport({ promoted, pending, drafts, seasons, skipped }) {
+export function renderReport({ promoted, pending, drafts, seasons, skipped, disney = { found: [], manual: [] } }) {
   const lines = ['# Synchronisation du catalogue', ''];
   if (promoted.length) lines.push('## Titres passés de « à venir » à sortis', ...promoted.map((t) => `- ${t.title} : ${t.type === 'film' ? `${t.runtimeMin} min` : `${t.episodes.length} épisode(s)`}, marqué « à vérifier »`), '');
-  // La date de mise en ligne Disney+ France ne vient d'aucune source fiable : elle se saisit à la main (champ disneyPlusDateFr), jamais devinée
-  const films = promoted.filter((t) => t.type === 'film');
-  if (films.length) lines.push('## À compléter à la main : date Disney+ France (`disneyPlusDateFr`)', ...films.map((t) => `- ${t.title}`), '');
+  if (disney.found.length) lines.push('## Arrivés sur Disney+ France (date du passage du robot)', ...disney.found.map((t) => `- ${t.title} : ${t.disneyPlusDateFr}`), '');
+  if (disney.manual.length) lines.push('## Déjà sur Disney+ France, arrivée trop ancienne pour la deviner : date à saisir à la main (`disneyPlusDateFr`)', ...disney.manual.map((t) => `- ${t.title}`), '');
   if (pending.length) lines.push('## Sortis, mais pas encore de données (réessai au prochain passage)', ...pending.map((t) => `- ${t}`), '');
   if (drafts.length) lines.push('## Nouveaux titres ajoutés comme brouillons « à venir »', ...drafts.map((t) => `- ${t.title} (${t.type === 'film' ? 'film' : 'série'}, ${t.releaseDate}) : ordre chronologique à placer, phase ${t.phase} par défaut, scènes post-générique et personnages à compléter`), '');
   if (seasons.length) lines.push('## Nouvelles saisons à ajouter à la main', ...seasons.map((s) => `- ${s.show}, saison ${s.season} : ${s.episodes} épisode(s) du ${s.first} au ${s.last}`), '');
@@ -141,7 +154,7 @@ async function main() {
   const ignorePath = new URL('../data/sync-ignore.json', import.meta.url);
   const catalog = JSON.parse(readFileSync(path, 'utf8'));
   const ignored = existsSync(ignorePath) ? JSON.parse(readFileSync(ignorePath, 'utf8')).tmdbIds ?? [] : [];
-  const report = { promoted: [], pending: [], drafts: [], seasons: [], skipped: [] };
+  const report = { promoted: [], pending: [], drafts: [], seasons: [], skipped: [], disney: { found: [], manual: [] } };
 
   // 0. Date de sortie en France des films encore à venir (TMDB) : un film peut sortir chez nous avant la date du catalogue
   const frDates = {};
@@ -169,6 +182,22 @@ async function main() {
       }
     } catch (e) {
       report.skipped.push(`${due.title} : ${e.message}`);
+    }
+  }
+
+  // 1 bis. Films sortis : Disney+ propose-t-il désormais le film en France ?
+  if (key) {
+    for (const t of needDisneyPlus(catalog)) {
+      try {
+        if (!onDisneyPlus(await tmdb(`/movie/${t.tmdbId}/watch/providers`, {}, key))) continue;
+        if (disneyPlusVerdict(t, today) === 'write') {
+          const i = catalog.findIndex((x) => x.id === t.id);
+          catalog[i] = { ...t, disneyPlusDateFr: today };
+          report.disney.found.push(catalog[i]);
+        } else report.disney.manual.push(t);
+      } catch (e) {
+        report.skipped.push(`${t.title} : disponibilité Disney+ illisible (${e.message})`);
+      }
     }
   }
 
