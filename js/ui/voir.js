@@ -4,7 +4,7 @@ import { phaseInfo, phaseList, phaseSummary } from '../phases.js?v=__BUILD__';
 import { isTitleSeen, setOrder } from '../store.js?v=__BUILD__';
 import { ignoreInfo } from '../categories.js?v=__BUILD__';
 import { $, formatShort, h, hours, icon, today, withFocusRestore } from './dom.js?v=__BUILD__';
-import { filmDate, metaLine } from './detail.js?v=__BUILD__';
+import { listDate, metaLine } from './detail.js?v=__BUILD__';
 import { attachSwipe, swipeBackground } from './swipe.js?v=__BUILD__';
 import { backupStatus, NUDGE_AFTER_CHECKS } from '../backup.js?v=__BUILD__';
 import { hideEpisodeTitle } from '../spoilers.js?v=__BUILD__';
@@ -177,7 +177,7 @@ function itemFor(ctx, t) {
     const pending = t.type === 'serie' ? total - t.episodes.length : 0;
     meta = t.type === 'serie'
       ? `Série · ${done}/${total} ép.${pending ? ` (${pending} à venir)` : ''} · ${hours(t.episodes.reduce((sum, e) => sum + e.runtimeMin, 0))} · ${t.releaseDate.slice(0, 4)}`
-      : `${formatShort(filmDate(t))} · ${hours(t.runtimeMin)}`;
+      : `${listDate(t)} · ${hours(t.runtimeMin)}`;
   }
   const seenSpec = { icon: 'check', label: seen ? 'Non vu' : 'Vu', run: () => ctx.toggleTitle(t) };
   const ignoreSpec = { icon: ignored ? 'visibility' : 'block', label: ignored ? (info.explicit ? 'Ne plus ignorer' : 'Réintégrer') : 'Ignorer', run: () => ctx.toggleIgnore(t) };
