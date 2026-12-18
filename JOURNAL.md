@@ -276,3 +276,7 @@ La CI de toutes les PR est passée au rouge le 18/12/2026 : jour de sortie de Do
 ### Dates de sortie en France pour l'ordre de sortie — 18/12/2026
 
 Constat avant de coder : l'appli affichait déjà la date française des films (`releaseDateFr`, présente sur 40 des 43 films sortis ; les 3 autres sont des spéciaux Disney+ dont la date du catalogue est celle de Disney+), mais l'ordre de sortie triait encore sur la date du catalogue. `sortTitles` utilise maintenant `releaseDay` (`releaseDateFr ?? releaseDate`, dans `js/logic.js`, repris par `filmDate`). Non touché : les dates d'épisodes (TVmaze, aucune source française par épisode) et les dates « sortie prévue » des titres à venir (annonces).
+
+### Scénario « titre à venir » indépendant du titre — 18/12/2026
+
+Après #115, la PR du robot de catalogue (#114) restait rouge : elle passe Doomsday de « à venir » à sorti (exact, il sort le 18/12/2026), et le scénario e2e « titre à venir » nommait `avengers-doomsday`. Il prend maintenant le premier film encore à venir dans `data/mcu.json` (aujourd'hui Secret Wars). Vu échouer avec les données de #114 et l'ancien id, puis passer avec le nouveau.
