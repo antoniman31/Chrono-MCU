@@ -2,7 +2,8 @@ name: Synchronisation du catalogue (TMDB et TVmaze)
 
 on:
   schedule:
-    - cron: '41 5 1 * *'
+    - cron: '41 5 1 * *' # le 1er du mois : synchronisation complète
+    - cron: '17 4 * * *' # chaque jour : seulement les titres dont la sortie (France comprise) est arrivée
   workflow_dispatch:
 
 # Une seule synchronisation à la fois ; une exécution en cours n'est jamais annulée
@@ -29,14 +30,20 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Passage quotidien ou complet ?
+        # Le cron quotidien ne fait que promouvoir les sorties ; mensuel et lancement manuel font tout, comme avant
+        run: echo "DUE_ONLY=${{ github.event.schedule == '17 4 * * *' }}" >> "$GITHUB_ENV"
       - name: Synchroniser le catalogue
-        run: node scripts/sync-catalog.mjs --write --report "$RUNNER_TEMP/sync-report.md"
+        run: |
+          if [ "$DUE_ONLY" = "true" ]; then FLAG="--due-only"; else FLAG=""; fi
+          node scripts/sync-catalog.mjs --write $FLAG --report "$RUNNER_TEMP/sync-report.md"
       - name: Compléter affiches, résumés et titres français (clé TMDB requise)
-        if: env.TMDB_API_KEY != ''
+        if: env.TMDB_API_KEY != '' && env.DUE_ONLY != 'true'
         run: |
           node scripts/fetch-posters.mjs
           node scripts/fetch-posters.mjs --details
       - name: Aligner les durées sur TVmaze
+        if: env.DUE_ONLY != 'true'
         run: node scripts/check-data.mjs --write
       - name: Valider les données et lancer les tests
         run: |
@@ -46,6 +53,11 @@ jobs:
         run: |
           if git diff --quiet -- data/; then
             echo "Catalogue déjà à jour."
+            exit 0
+          fi
+          # Passage quotidien : pas une PR de plus tant qu'une PR du robot attend d'être relue
+          if [ "$DUE_ONLY" = "true" ] && [ "$(gh pr list --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("bot/catalog-sync"))] | length')" != "0" ]; then
+            echo "Une PR du robot est déjà ouverte : rien de plus."
             exit 0
           fi
           BRANCH="bot/catalog-sync-$(date +%Y%m%d-%H%M)"

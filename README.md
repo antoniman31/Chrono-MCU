@@ -53,7 +53,7 @@ Le détail des gestes, des couleurs, des badges et des règles est dans [`SPEC.m
 - Aucun compte, aucune synchronisation entre appareils : le transfert passe par l'export / import JSON.
 - La progression vit dans le navigateur, qui peut effacer les données du site : exporter régulièrement.
 - Le rythme et les succès se calculent par jour de coche (jour de Paris), pas à l'heure près.
-- Le catalogue est tenu à la main, avec une synchronisation mensuelle à relire. Les durées d'épisodes (TVmaze) et de films (Wikipedia) peuvent différer de quelques minutes de Disney+.
+- Le catalogue est tenu à la main, avec une synchronisation mensuelle à relire et un passage quotidien qui ne passe en « sorti » que les films dont la date de sortie en France est arrivée. Les durées d'épisodes (TVmaze) et de films (Wikipedia) peuvent différer de quelques minutes de Disney+.
 - L'ordre chronologique n'est pas une copie vérifiée de celui de Disney+ ; `chronoOrder` se corrige dans les données.
 - Les affiches viennent de TMDB (l'adresse IP du visiteur lui est donc visible) ; elles se coupent dans Réglages.
 - Application non officielle, sans lien avec Marvel, Disney ou leurs ayants droit.
@@ -76,7 +76,7 @@ npm install && npx playwright install --only-shell chromium && npm run e2e
 - **Catalogue** : `data/mcu.json` (phases 1 à 6, jusqu'à Avengers : Secret Wars). Chaque entrée a un champ `verified` : `true` quand dates, titres et durées sont recoupés, `false` sinon (badge « à vérifier »).
 - **Sagas** : `data/sagas.json` (`{ "id", "name" }`) ; le champ `saga` de chaque titre doit y figurer. Pour une saga sans nom officiel, `"name": null` affiche « Phases 7 à 9 ». Ajouter une saga suffit : son succès, son interrupteur de Réglages et son temps vu apparaissent seuls.
 - **Corriger une entrée** : éditer le titre, passer `verified` à `true`, lancer `npm run validate`. Règles principales : `id` unique et stable (la progression l'utilise), `chronoOrder` unique, film = `runtimeMin`, série = `episodes`, titre à venir = `"upcoming": true`.
-- **Synchronisation** : le workflow `catalog-sync.yml` tourne le 1er de chaque mois (ou à la demande) et prépare une pull request en brouillon : titres sortis, annonces Marvel, nouvelles saisons signalées. Rien n'est fusionné tout seul. Il demande le secret `TMDB_API_KEY` (sans lui, seul TVmaze est interrogé). Réglages > Données peut aussi la lancer avec un jeton GitHub limité au droit « Actions ».
+- **Synchronisation** : le workflow `catalog-sync.yml` tourne le 1er de chaque mois (ou à la demande), et chaque jour en version légère (`--due-only` : seulement les titres « à venir » dont la sortie, date de France de TMDB comprise, est arrivée, sans PR de plus tant qu'une PR du robot est ouverte). Il prépare une pull request en brouillon : titres sortis, annonces Marvel, nouvelles saisons signalées. Rien n'est fusionné tout seul. Il demande le secret `TMDB_API_KEY` (sans lui, seul TVmaze est interrogé). Réglages > Données peut aussi la lancer avec un jeton GitHub limité au droit « Actions ».
 - **Contrôle des durées** : `node scripts/check-data.mjs` compare les durées à TVmaze ; le workflow `data-check.yml` le lance chaque mois.
 - **Affiches** : `TMDB_API_KEY=… node scripts/fetch-posters.mjs` (options `--dry`, `--force`, `--details`) ; elles sont chargées depuis TMDB, jamais copiées dans le dépôt.
 

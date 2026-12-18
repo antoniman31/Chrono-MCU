@@ -280,3 +280,7 @@ Constat avant de coder : l'appli affichait déjà la date française des films (
 ### Scénario « titre à venir » indépendant du titre — 18/12/2026
 
 Après #115, la PR du robot de catalogue (#114) restait rouge : elle passe Doomsday de « à venir » à sorti (exact, il sort le 18/12/2026), et le scénario e2e « titre à venir » nommait `avengers-doomsday`. Il prend maintenant le premier film encore à venir dans `data/mcu.json` (aujourd'hui Secret Wars). Vu échouer avec les données de #114 et l'ancien id, puis passer avec le nouveau.
+
+### Passage quotidien du robot, date de sortie en France — 18/12/2026
+
+Doomsday est sorti en France le 16/12 mais n'est passé en « sorti » que le 18 (lancement manuel) : le robot ne tournait que le 1er du mois et comparait la date du catalogue (18/12, annonce américaine). `dueUpcoming` accepte maintenant les dates de France de TMDB (lues pour chaque film à venir avec un `tmdbId`) et retient la plus tôt ; le workflow ajoute un cron quotidien `--due-only` qui ne fait que promouvoir les sorties (ni annonces, ni affiches, ni TVmaze) et ne crée pas de PR tant qu'une PR du robot est ouverte. Le test sur `dueUpcoming` a été vu échouer avant le correctif. Non vérifié ici : le workflow n'a pas tourné pour de vrai (clé TMDB absente de cette session), premier essai au prochain cron ou à la main.

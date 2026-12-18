@@ -168,7 +168,7 @@ Les données arrivent par paliers : d'abord films + séries de la saga Infinity 
 
 - Synchronisation du catalogue (scripts/sync-catalog.mjs, workflow hebdomadaire) : promotion des titres « à venir » sortis (TMDB pour les films, TVmaze pour les séries), brouillons « à venir » pour les nouveautés Marvel Studios/Animation absentes, simple signalement des nouvelles saisons ; PR en brouillon à relire, jamais de fusion automatique ; ordre chronologique, post-générique et personnages restent manuels. Clé TMDB uniquement comme secret du dépôt.
 
-- Synchronisation du catalogue : mensuelle (le 1er) et manuelle plutôt qu'hebdomadaire, pour limiter le bruit des PR ; le contrôle des durées TVmaze (data-check.yml) est lui aussi mensuel.
+- Synchronisation du catalogue : complète le 1er du mois et à la demande plutôt qu'hebdomadaire, pour limiter le bruit des PR ; un passage quotidien léger (`--due-only`) ne promeut que les sorties, date de France comprise (décidé le 18/12/2026 : Doomsday sorti en France le 16 n'est apparu que le 18) ; le contrôle des durées TVmaze (data-check.yml) est lui aussi mensuel.
 
 - Lancement de la synchronisation depuis Réglages (js/github.js) : lien vers la page Actions du workflow, et, si l'utilisateur colle un jeton fine-grained (Actions : lecture/écriture, ce dépôt seulement), vrai bouton qui appelle l'API `workflow_dispatch` puis suit le lancement. Jeton dans une clé localStorage séparée, jamais exporté ; CSP `connect-src` élargie à `https://api.github.com` ; sw.js ignore déjà les requêtes d'autres origines.
 
@@ -238,7 +238,7 @@ Les sorties annoncées après octobre 2026 ne sont pas listées : à ajouter à 
 
 ### Synchronisation automatique du catalogue
 
-Le workflow `.github/workflows/catalog-sync.yml` tourne le 1er de chaque mois, et à la demande (onglet Actions > Synchronisation du catalogue > Run workflow) et lance `node scripts/sync-catalog.mjs --write`. Il prépare une pull request en brouillon, à relire ; rien n'est fusionné tout seul :
+Le workflow `.github/workflows/catalog-sync.yml` tourne le 1er de chaque mois (complet), chaque jour (`--due-only`, sorties seulement) et à la demande (onglet Actions > Synchronisation du catalogue > Run workflow) et lance `node scripts/sync-catalog.mjs --write`. Il prépare une pull request en brouillon, à relire ; rien n'est fusionné tout seul :
 
 - un titre « à venir » dont la date est passée devient un titre sorti : durée et date France du film (TMDB), épisodes et durées de la série (TVmaze). Il reste « à vérifier » tant que tout n'est pas recoupé ;
 - une annonce ou sortie Marvel Studios / Marvel Animation absente du catalogue est ajoutée comme brouillon « à venir » (phase la plus récente, ordre chronologique en dernier), avec affiche et résumé. Sont ignorés : documentaires, « making of », titres « Untitled », sorties à plus de 18 mois ou vieilles de plus de 60 jours ;

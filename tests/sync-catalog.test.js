@@ -16,6 +16,14 @@ test('titres à venir dont la date est passée', () => {
   assert.deepEqual(dueUpcoming(catalog, TODAY).map((t) => t.id), ['x']);
 });
 
+test('titres à venir : la date de sortie en France prime quand elle précède celle du catalogue', () => {
+  const d = film({ id: 'd', upcoming: true, releaseDate: '2026-12-18' });
+  assert.deepEqual(dueUpcoming([d], '2026-12-16').map((t) => t.id), [], 'sans date de France, pas encore sorti le 16');
+  assert.deepEqual(dueUpcoming([d], '2026-12-16', { d: '2026-12-16' }).map((t) => t.id), ['d']);
+  assert.deepEqual(dueUpcoming([d], '2026-12-17', { d: '2026-12-20' }).map((t) => t.id), [], 'une date de France plus tardive ne retarde rien');
+  assert.deepEqual(dueUpcoming([d], '2026-12-18', { d: '2026-12-20' }).map((t) => t.id), ['d'], 'la date du catalogue reste valable');
+});
+
 test('film sorti : durée et date France, plus « à venir » ; rien tant que TMDB n\'a pas de durée', () => {
   const t = film({ id: 'x', upcoming: true });
   const out = promoteFilm(t, { runtime: 123 }, '2026-10-02');
