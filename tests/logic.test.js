@@ -371,3 +371,10 @@ test('stepId : voisin dans la liste, null aux bouts ou si absent', () => {
   assert.equal(stepId(ids, 'x', 1), null);
   assert.equal(stepId([], 'a', 1), null);
 });
+
+test('ordre de sortie : la date en France (releaseDateFr) prime sur la date du catalogue', () => {
+  // Hulk sort le 13/06/2008 aux États-Unis mais le 23/07/2008 en France ; Iron Man 2 sort après lui partout, mais ici avant en France
+  const a = { id: 'a', chronoOrder: 1, releaseDate: '2008-06-13', releaseDateFr: '2008-07-23' };
+  const b = { id: 'b', chronoOrder: 2, releaseDate: '2008-07-01' };
+  assert.deepEqual(sortTitles([a, b], 'release').map((t) => t.id), ['b', 'a']);
+});
