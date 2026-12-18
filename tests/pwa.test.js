@@ -34,3 +34,24 @@ test('police du titre : fichier présent, licence jointe, déclarée dans la CSS
   assert.ok(existsSync(`${root}fonts/OFL.txt`), 'licence de la police manquante');
   assert.match(read('.github/workflows/pages.yml'), /cp -r [^\n]*\bfonts\b[^\n]* _site\//);
 });
+
+// Pourquoi : sans raccourcis ni captures, l'installation sur Android n'affiche qu'une icône et un nom. Les captures sont celles
+// du README (`npm run screenshots`), copiées au déploiement sous captures/ ; leurs tailles déclarées doivent être celles du fichier,
+// sinon Chrome ignore l'entrée.
+test('manifeste : raccourcis dans la portée, captures présentes avec leur vraie taille, copiées au déploiement', () => {
+  for (const s of manifest.shortcuts) {
+    assert.ok(s.name && s.url.startsWith('./#'), `raccourci ${s.name}`);
+    for (const icon of s.icons) assert.ok(existsSync(`${root}${icon.src}`), `${icon.src} introuvable`);
+  }
+  assert.ok(manifest.shortcuts.some((s) => s.url === './#progression'));
+  assert.ok(manifest.screenshots.length >= 1);
+  for (const shot of manifest.screenshots) {
+    const file = shot.src.replace(/^captures\//, 'docs/screenshots/');
+    assert.ok(existsSync(`${root}${file}`), `${file} introuvable`);
+    const head = readFileSync(`${root}${file}`);
+    assert.equal(`${head.readUInt32BE(16)}x${head.readUInt32BE(20)}`, shot.sizes, `taille de ${file}`);
+    assert.equal(shot.form_factor, 'narrow');
+    assert.ok(shot.label);
+  }
+  assert.match(read('.github/workflows/pages.yml'), /cp -r docs\/screenshots _site\/captures/);
+});

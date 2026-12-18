@@ -84,7 +84,7 @@ Détail des champs, des règles et des scripts : [`SPEC.md`](SPEC.md#annexe--ré
 
 ## Installer et déployer
 
-- **Installation** (PWA) : Android (Chrome) menu ⋮ > « Installer l'application » ; iPhone (Safari) Partager > « Sur l'écran d'accueil » ; ordinateur (Chrome, Edge) icône dans la barre d'adresse. Après un changement d'icône, réinstaller pour la voir.
+- **Installation** (PWA) : Android (Chrome) menu ⋮ > « Installer l'application » (appui long sur l'icône : raccourcis Progression et Réglages) ; iPhone (Safari) Partager > « Sur l'écran d'accueil » ; ordinateur (Chrome, Edge) icône dans la barre d'adresse. Après un changement d'icône, réinstaller pour la voir.
 - **Déploiement** : `pages.yml` lance les tests, puis déploie sur GitHub Pages à chaque push sur `main` (à activer une fois : Settings > Pages > Source : GitHub Actions). Le marqueur `__BUILD__` est remplacé par l'identifiant du commit, ce qui contourne le cache de 10 minutes de GitHub Pages. La version déployée s'affiche en bas de la page.
 - **Titre et police** : capitales condensées blanches sur bloc rouge, dans l'esprit d'un logo de franchise (un style, pas le logo Marvel). Police [Bebas Neue](https://github.com/dharmatype/Bebas-Neue) de Dharma Type (SIL Open Font License, `fonts/OFL.txt`).
 
