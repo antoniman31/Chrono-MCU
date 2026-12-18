@@ -23,7 +23,7 @@ Interface Material 3 : barre de navigation en bas sur téléphone, rail latéral
 - Cocher un film, un épisode, une série ou une phase entière ; chaque coche est annulable pendant 10 secondes.
 
 **Fiche d'un titre** (feuille sur téléphone, panneau sur grand écran)
-- Détails, scènes après le générique, résumé, bouton « Ignorer », épisodes à cocher. Les épisodes pas encore diffusés sont exclus des totaux.
+- Détails, dates de sortie en France (cinéma et Disney+), scènes après le générique, résumé, bouton « Ignorer », épisodes à cocher. Les épisodes pas encore diffusés sont exclus des totaux.
 - Rattrapage d'historique en un geste (« Tout marquer vu jusqu'ici ») : compte dans les heures vues, pas dans le rythme.
 - Gestes tactiles : glisser une ligne vers la droite = vu, vers la gauche = ignorer. D'une fiche à l'autre : glisser l'en-tête, pied de fiche « ‹ précédent · n / N · suivant › », ou flèches ← → du clavier.
 

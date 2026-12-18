@@ -664,6 +664,18 @@ await scenario('titre à venir : menu, ignorer / ne plus ignorer, badge, filtre,
   check(!(await stored(page)).ignored[id], 'ne plus ignorer doit retirer le titre des ignorés');
 });
 
+await scenario('dates des films : cinéma France en liste, Disney+ pour un film sorti seulement là', async (page) => {
+  await page.fill('#search', 'Werewolf');
+  const row = page.locator('li.item:has([data-fk="open:werewolf-by-night"])');
+  check(/Disney\+ 07\/10\/2022/.test(await row.innerText()), `la liste doit annoncer Disney+ pour un film sorti seulement là : ${(await row.innerText()).replace(/\n/g, ' | ')}`);
+  await page.click('[data-fk="open:werewolf-by-night"]');
+  await page.waitForSelector('#sheet[open]');
+  check(/Film · Disney\+ 07\/10\/2022/.test(await page.locator('#sheet-body').innerText()), 'la fiche doit afficher la date Disney+ du film');
+  await page.keyboard.press('Escape');
+  await page.fill('#search', 'Iron Man');
+  check(/30\/04\/2008/.test(await page.locator('li.item:has([data-fk="open:iron-man"])').innerText()), 'la liste doit afficher la date de sortie en France d\'Iron Man');
+});
+
 await scenario('fiche : titres voisins par boutons, flèches du clavier et glissement sur l\'en-tête, dans l\'ordre de la liste filtrée', async (page) => {
   await page.fill('#search', 'Iron Man');
   const ids = await page.locator('#list [data-fk^="open:"]').evaluateAll((els) => els.map((el) => el.dataset.fk.slice(5)));

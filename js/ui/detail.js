@@ -19,10 +19,22 @@ function episodeName(ctx, t, e) {
 
 export const filmDate = releaseDay;
 
+// Un film sorti seulement sur Disney+ n'a pas de date de cinéma : on n'affiche que sa date Disney+
+const disneyOnly = (t) => Boolean(t.disneyPlusDateFr) && !t.releaseDateFr;
+
+// Date de la liste : sortie en salle en France, ou « Disney+ jj/mm/aaaa » pour un film sorti seulement là
+export const listDate = (t) => (disneyOnly(t) ? `Disney+ ${formatShort(t.disneyPlusDateFr)}` : formatShort(filmDate(t)));
+
+// Fiche : les deux dates quand on les connaît (cinéma France, puis mise en ligne Disney+ France)
+const filmDates = (t) => {
+  if (disneyOnly(t)) return `Disney+ ${formatShort(t.disneyPlusDateFr)}`;
+  return t.disneyPlusDateFr ? `Cinéma ${formatShort(filmDate(t))} · Disney+ ${formatShort(t.disneyPlusDateFr)}` : formatShort(filmDate(t));
+};
+
 export function metaLine(t) {
   const year = t.releaseDate.slice(0, 4);
   if (t.upcoming) return `${t.type === 'serie' ? 'Série' : 'Film'} · sortie prévue le ${formatShort(t.releaseDate)} · phase ${t.phase}`;
-  if (t.type === 'film') return `Film · ${formatShort(filmDate(t))} · ${hours(t.runtimeMin)} · phase ${t.phase}`;
+  if (t.type === 'film') return `Film · ${filmDates(t)} · ${hours(t.runtimeMin)} · phase ${t.phase}`;
   const total = t.episodes.reduce((sum, e) => sum + e.runtimeMin, 0);
   return `Série · ${year} · ${t.episodes.length} ép. · ${hours(total)} · phase ${t.phase}`;
 }
