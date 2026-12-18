@@ -932,10 +932,17 @@ await scenario('mode sans spoiler : résumé, image et titres d\'épisodes flout
 
 await scenario('objectif : carte sur Progression, date modifiable, retirable', async (page) => {
   await go(page, 'progression');
-  check(/Objectif : avant le 18\/12\/2026/.test(await page.locator('#progress-screen').innerText()), 'Doomsday doit être l\'objectif par défaut');
+  check(/Objectif : avant le 17\/12\/2027/.test(await page.locator('#progress-screen').innerText()), 'Secret Wars doit être l\'objectif par défaut');
   check(/par semaine/.test(await page.locator('.goal').innerText()), 'la carte doit donner des heures par semaine');
   await go(page, 'reglages');
   await openSec(page, 'goal');
+  await page.fill('[data-fk="s-goal"]', '2026-10-28'); // le jour figé des scénarios : objectif échu
+  await go(page, 'progression');
+  check(/Objectif : 28\/10\/2026/.test(await page.locator('.goal').innerText()), 'la carte d\'un objectif échu ne dit plus « avant le »');
+  check(/Date atteinte : aujourd'hui/.test(await page.locator('.goal').innerText()), 'le jour même se lit « aujourd\'hui », pas « 0 jour »');
+  await page.click('[data-fk="p-goal-new"]');
+  await page.waitForSelector('#screen-reglages:not([hidden])');
+  check(await page.locator('[data-sec="goal"]').evaluate((d) => d.open), 'le bouton ouvre Réglages sur la section Objectif');
   await page.fill('[data-fk="s-goal"]', '2027-03-01');
   await go(page, 'progression');
   check(/avant le 01\/03\/2027/.test(await page.locator('.goal').innerText()), 'la nouvelle date doit s\'appliquer');

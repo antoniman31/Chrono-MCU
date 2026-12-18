@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { stepId, titleStatus, titleMinutes, sortTitles, toUnits, filterTitles, progress, nextToWatch, withVersions, goalPlan } from '../js/logic.js';
+import { stepId, titleStatus, titleMinutes, sortTitles, toUnits, filterTitles, progress, nextToWatch, withVersions, goalPlan, daysAgo } from '../js/logic.js';
 
 const film = (id, chronoOrder, releaseDate, phase = 1, runtimeMin = 100) => ({
   id, title: id, type: 'film', phase, saga: 'infinity', releaseDate, chronoOrder, runtimeMin, verified: true,
@@ -304,6 +304,12 @@ test('withVersions : les heures du titre suivent la version choisie', () => {
   const base = stats(withVersions([eg], {}), seen, '2026-10-02');
   const enc = stats(withVersions([eg], { eg: 'encore' }), seen, '2026-10-02');
   assert.equal(enc.seenMin - base.seenMin, 4);
+});
+
+test('daysAgo : le jour même se dit « aujourd\'hui », jamais « il y a 0 jour »', () => {
+  assert.equal(daysAgo(0), 'aujourd\'hui');
+  assert.equal(daysAgo(1), 'hier');
+  assert.equal(daysAgo(5), 'il y a 5 jours');
 });
 
 test('goalPlan : heures par semaine nécessaires et comparaison au rythme', () => {

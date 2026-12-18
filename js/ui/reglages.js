@@ -94,6 +94,8 @@ function syncBlock(ctx) {
 
 // Section ouverte (une seule à la fois) : conservée d'un affichage à l'autre, sinon chaque réglage la refermerait
 let openSection = 'look';
+// Depuis la carte d'objectif échu : Réglages s'ouvre directement sur la section Objectif
+export const showGoalSection = () => { openSection = 'goal'; };
 
 function accordion(id, iconName, title, summary, children) {
   const el = h('details', { class: 'acc card', name: 'reglages', 'data-sec': id },
@@ -164,12 +166,12 @@ export function renderReglages(ctx) {
     ]),
     accordion('follow', 'check', 'Ce que je suis', follow.summary, follow.content),
     accordion('goal', 'chart', 'Objectif', view.goalDate ? `Tout voir avant le ${formatShort(view.goalDate)}` : 'Aucun objectif', [
-      h('p', { class: 'muted t-body-sm', text: 'Choisis une date : Progression calcule les heures à voir par semaine pour tout finir à temps. Par défaut : la sortie d\'Avengers : Doomsday.' }),
+      h('p', { class: 'muted t-body-sm', text: 'Choisis une date : Progression calcule les heures à voir par semaine pour tout finir à temps. Par défaut : la sortie d\'Avengers : Secret Wars.' }),
       h('label', { class: 'field' },
         h('span', { class: 'field-label', text: 'Date cible' }),
         h('input', { type: 'date', class: 'date-input', value: view.goalDate ?? '', 'data-fk': 's-goal', onchange: (e) => ctx.setView({ goalDate: e.target.value || null }) })),
       h('div', { class: 'row-actions' },
-        view.goalDate !== DEFAULT_GOAL ? btn({ label: 'Doomsday (18/12/2026)', variant: 'tonal', key: 's-goal-default', onclick: () => ctx.setView({ goalDate: DEFAULT_GOAL }) }) : null,
+        view.goalDate !== DEFAULT_GOAL ? btn({ label: 'Secret Wars (17/12/2027)', variant: 'tonal', key: 's-goal-default', onclick: () => ctx.setView({ goalDate: DEFAULT_GOAL }) }) : null,
         view.goalDate ? btn({ label: 'Retirer l\'objectif', variant: 'text', key: 's-goal-clear', onclick: () => ctx.setView({ goalDate: null }) }) : null),
     ]),
     accordion('data', 'backup', 'Données', backupShort, [

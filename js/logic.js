@@ -168,6 +168,9 @@ const DAY_MS = 86_400_000;
 const dayNumber = (s) => Math.floor(Date.parse(`${s}T00:00:00Z`) / DAY_MS);
 const fromDayNumber = (n) => new Date(n * DAY_MS).toISOString().slice(0, 10);
 
+// Quand l'objectif est échu, « il y a 0 jour » serait faux : le jour même se dit « aujourd'hui ».
+export const daysAgo = (n) => (n <= 0 ? 'aujourd\'hui' : n === 1 ? 'hier' : `il y a ${n} jours`);
+
 // Objectif « tout voir avant la date cible » : ce qu'il faut regarder par semaine, comparé au rythme actuel.
 // status : 'done' (plus rien à voir), 'passed' (date dépassée), 'unknown' (pas encore de rythme), 'on-track' ou 'behind'.
 export function goalPlan({ remainingMin, today, goalDate, paceMinPerDay }) {

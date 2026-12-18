@@ -33,7 +33,7 @@ Interface Material 3 : barre de navigation en bas sur téléphone, rail latéral
 - **MCU** : records, scènes post-générique, temps vu par phase, saga et format, frise des sorties.
 - **Succès** : plus de 80 succès à médailles bronze, argent et or (progression, rythme, MCU, un « Tout sur… » par personnage ou équipe, 17 succès cachés). Détail par couleur, bloc « Bientôt » (les plus proches), filtres Tous / En cours / Obtenus / Verrouillés. Un palier obtenu n'est jamais retiré ; les rattrapages ne comptent pas dans le rythme.
 - **Annonces** : un bandeau avec la médaille du palier ; une feuille de célébration pour un grand succès (dernier palier, saga, objectif, tout voir).
-- **Objectif** : une date cible (Doomsday, le 18/12/2026, par défaut) ; Progression indique les heures à regarder par semaine et si le rythme actuel suffit.
+- **Objectif** : une date cible (Secret Wars, le 17/12/2027, par défaut ; une fois la date atteinte, la carte propose d'en choisir une autre) ; Progression indique les heures à regarder par semaine et si le rythme actuel suffit.
 
 **Réglages** (sections repliables)
 - **Ce que je suis** : couper en bloc les séries, les courts formats, les autres réalités ou une saga ; un titre précis se réintègre depuis son menu.
