@@ -1,6 +1,6 @@
 // Ordre des clés de data/mcu.json, partagé par les scripts qui réécrivent le fichier (un seul endroit à modifier quand un champ apparaît).
 export const KEY_ORDER = [
-  'id', 'title', 'type', 'phase', 'saga', 'releaseDate', 'releaseDateFr', 'disneyPlusDateFr', 'chronoOrder', 'runtimeMin', 'ageRating', 'postCredits', 'versions',
+  'id', 'title', 'type', 'phase', 'saga', 'releaseDate', 'releaseDateFr', 'disneyPlusDateFr', 'disneyPlusEstimateFr', 'chronoOrder', 'runtimeMin', 'ageRating', 'postCredits', 'versions',
   'upcoming', 'altUniverse', 'heroes', 'tmdbId', 'tvmazeId', 'poster', 'backdrop', 'overview', 'verified', 'episodes',
 ];
 export const EPISODE_KEY_ORDER = ['n', 'title', 'titleFr', 'airDate', 'runtimeMin'];

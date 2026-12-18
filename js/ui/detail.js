@@ -25,15 +25,23 @@ const disneyOnly = (t) => Boolean(t.disneyPlusDateFr) && !t.releaseDateFr;
 // Date de la liste : sortie en salle en France, ou « Disney+ jj/mm/aaaa » pour un film sorti seulement là
 export const listDate = (t) => (disneyOnly(t) ? `Disney+ ${formatShort(t.disneyPlusDateFr)}` : formatShort(filmDate(t)));
 
+// « sept. 2027 » pour un mois AAAA-MM ; midi UTC le 15 pour qu'aucun fuseau ne décale le mois
+export const monthLabel = (ym) => new Intl.DateTimeFormat('fr-FR', { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${ym}-15T12:00:00Z`));
+
+// Estimation Disney+ (chronologie des médias), jamais présentée comme une date : « Disney+ vers sept. 2027 »
+const disneyEstimate = (t) => (!t.disneyPlusDateFr && t.disneyPlusEstimateFr ? `Disney+ vers ${monthLabel(t.disneyPlusEstimateFr)}` : null);
+
 // Fiche : les deux dates quand on les connaît (cinéma France, puis mise en ligne Disney+ France)
 const filmDates = (t) => {
   if (disneyOnly(t)) return `Disney+ ${formatShort(t.disneyPlusDateFr)}`;
-  return t.disneyPlusDateFr ? `Cinéma ${formatShort(filmDate(t))} · Disney+ ${formatShort(t.disneyPlusDateFr)}` : formatShort(filmDate(t));
+  if (t.disneyPlusDateFr) return `Cinéma ${formatShort(filmDate(t))} · Disney+ ${formatShort(t.disneyPlusDateFr)}`;
+  const estimate = disneyEstimate(t);
+  return estimate ? `Cinéma ${formatShort(filmDate(t))} · ${estimate}` : formatShort(filmDate(t));
 };
 
 export function metaLine(t) {
   const year = t.releaseDate.slice(0, 4);
-  if (t.upcoming) return `${t.type === 'serie' ? 'Série' : 'Film'} · sortie prévue le ${formatShort(t.releaseDate)} · phase ${t.phase}`;
+  if (t.upcoming) return [t.type === 'serie' ? 'Série' : 'Film', `sortie prévue le ${formatShort(t.releaseDateFr ?? t.releaseDate)}`, disneyEstimate(t), `phase ${t.phase}`].filter(Boolean).join(' · ');
   const age = ageLabel(t.ageRating);
   if (t.type === 'film') return ['Film', filmDates(t), age, hours(t.runtimeMin), `phase ${t.phase}`].filter(Boolean).join(' · ');
   const total = t.episodes.reduce((sum, e) => sum + e.runtimeMin, 0);
