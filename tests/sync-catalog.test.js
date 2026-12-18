@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { dueUpcoming, newCandidates, newSeasons, promoteFilm, promoteSeries, renderReport, slugify } from '../scripts/sync-catalog.mjs';
+import { disneyPlusVerdict, dueUpcoming, needDisneyPlus, newCandidates, onDisneyPlus, newSeasons, promoteFilm, promoteSeries, renderReport, slugify } from '../scripts/sync-catalog.mjs';
 import { validate } from '../scripts/validate-data.mjs';
 
 const film = (extra) => ({ id: 'a', title: 'A', type: 'film', phase: 6, saga: 'multiverse', releaseDate: '2026-10-01', chronoOrder: 1, verified: false, ...extra });
@@ -91,4 +91,22 @@ test('rapport', () => {
   assert.match(renderReport({ promoted: [], pending: [], drafts: [], seasons: [], skipped: [] }), /Rien à signaler/);
   const text = renderReport({ promoted: [film({ runtimeMin: 120 })], pending: ['B'], drafts: [film({ id: 'n', title: 'N' })], seasons: [{ show: 'S', season: 2, first: '2026-12-01', last: '2026-12-08', episodes: 8 }], skipped: ['x'] });
   for (const part of ['A : 120 min', 'B', 'N (film', 'S, saison 2', 'x']) assert.ok(text.includes(part), part);
+  const disney = { found: [film({ id: 'd', title: 'D', disneyPlusDateFr: '2026-12-20' })], manual: [film({ id: 'm', title: 'M' })] };
+  const withDisney = renderReport({ promoted: [], pending: [], drafts: [], seasons: [], skipped: [], disney });
+  assert.ok(withDisney.includes('- D : 2026-12-20') && withDisney.includes('- M'), 'trouvés et à saisir à la main');
+  assert.ok(!renderReport({ promoted: [], pending: ['B'], drafts: [], seasons: [], skipped: [] }).includes('Disney+'), 'rien sans film concerné');
+});
+
+test('Disney+ France : détection, films surveillés, date écrite seulement pour un film récent', () => {
+  assert.equal(onDisneyPlus({ results: { FR: { flatrate: [{ provider_id: 8 }, { provider_id: 337 }] } } }), true);
+  assert.equal(onDisneyPlus({ results: { FR: { rent: [{ provider_id: 337 }] } } }), false, 'location : pas un abonnement');
+  assert.equal(onDisneyPlus({ results: { US: { flatrate: [{ provider_id: 337 }] } } }), false, 'autre pays');
+  assert.equal(onDisneyPlus(null), false);
+  const sans = film({ id: 'a', tmdbId: 1, releaseDateFr: '2025-12-01' });
+  const deja = film({ id: 'b', tmdbId: 2, releaseDateFr: '2025-12-01', disneyPlusDateFr: '2026-01-01' });
+  const avenir = film({ id: 'c', tmdbId: 3, upcoming: true, releaseDateFr: '2026-12-16' });
+  assert.deepEqual(needDisneyPlus([sans, deja, avenir, film({ id: 'e' })]).map((t) => t.id), ['a'], 'ni date déjà connue, ni titre à venir, ni sans tmdbId');
+  assert.equal(disneyPlusVerdict(sans, '2026-12-18'), 'write', '12 mois après : récent');
+  assert.equal(disneyPlusVerdict(film({ releaseDateFr: '2019-04-24' }), '2026-12-18'), 'manual', 'vieux film : on ne devine pas');
+  assert.equal(disneyPlusVerdict(film({ releaseDateFr: '2025-09-18' }), '2026-12-18'), 'write', 'limite des 15 mois : 456 jours inclus');
 });
