@@ -1,10 +1,13 @@
 export const ORDERS = ['chrono', 'release'];
 
+// Date de sortie en France quand on la connaît (films), sinon la date du catalogue : c'est celle que l'appli affiche et sur laquelle l'ordre de sortie se règle
+export const releaseDay = (t) => t.releaseDateFr ?? t.releaseDate;
+
 export function sortTitles(titles, order) {
   const byChrono = (a, b) => a.chronoOrder - b.chronoOrder;
   const compare =
     order === 'release'
-      ? (a, b) => a.releaseDate.localeCompare(b.releaseDate) || byChrono(a, b)
+      ? (a, b) => releaseDay(a).localeCompare(releaseDay(b)) || byChrono(a, b)
       : byChrono;
   return [...titles].sort(compare);
 }
