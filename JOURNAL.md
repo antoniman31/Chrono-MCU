@@ -348,3 +348,11 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Les Éternels 08/11/2024 (Sortiraparis, PureBreak), Ant-Man et la Guêpe 23/07/2021 (AlloCiné, article daté du 23/07/2021), Thor : Ragnarok 30/10/2020 (Films Tous Publics, calendrier d'octobre 2020 de Journal du Geek et AVCesar).
 - Moins sûres : Les Gardiens de la Galaxie Vol. 2 26/04/2020 (Geekslands, une seule source, année déduite du lancement du 07/04/2020) ; Black Panther 19/02/2021 (bulletin de février 2021 de Disney France, « semaine du 19 », jour non confirmé).
 - Restent vides faute de source ou à cause de sources qui se contredisent : Iron Man, Black Widow, Shang-Chi, Far From Home, No Way Home, Wakanda Forever (01/06/2025 chez Sortiraparis, 12/04/2024 chez TMDB).
+
+### Quatre dates Disney+ France et la sortie française de Secret Wars — 18/12/2026
+- Black Widow 12/07/2024 : AlloCiné (article du 12/07/2024, « vient de rejoindre son catalogue ») et Hypnoweb (communiqué Disney+). Solide.
+- Black Panther : Wakanda Forever 12/04/2024 : première arrivée. Gameblog (18/05/2025) dit que le film, « après avoir quitté le catalogue », est « de retour le 1er juin 2025 » (confirmé par Chronique Disney) : le 01/06/2025 n'est donc qu'un retour. Le mois vient de là, le jour de TMDB seul.
+- Shang-Chi 06/09/2024 : Hypnoweb du 31/08/2024 (page illisible depuis le robot, vue par la recherche), cohérent avec les 36 mois. Source unique.
+- Iron Man 10/05/2024 : date annoncée par Journal.re le 30/04/2024 ; l'arrivée n'a pas été constatée, et des sources de 2026 se contredisent sur sa présence au catalogue.
+- Far From Home et No Way Home restent vides : aucune source ne donne de date Disney+ (AlloCiné ne donne que des dates VOD).
+- Avengers : Secret Wars : `releaseDateFr` 15/12/2027 (Sortiraparis, source unique, sortie française repoussée) ; le robot la recontrôlera auprès de TMDB.
