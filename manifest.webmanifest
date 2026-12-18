@@ -14,5 +14,14 @@
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Progression", "short_name": "Progression", "description": "Heures vues, rythme et succès", "url": "./#progression", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Réglages", "short_name": "Réglages", "description": "Thème, objectif et sauvegarde", "url": "./#reglages", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ],
+  "screenshots": [
+    { "src": "captures/a-voir-sombre.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "La liste À voir, thème sombre" },
+    { "src": "captures/fiche.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "La fiche d'un titre" },
+    { "src": "captures/progression.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "Progression : heures vues et rythme" }
   ]
 }

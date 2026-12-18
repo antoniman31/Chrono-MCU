@@ -324,3 +324,8 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Audit des règles du 03/12 : les 22 symboles du sprite d'`index.html` étaient les Material Icons de base (angles droits), alors que la règle « Design » impose la variante arrondie des Material Symbols.
 - Remplacés par les tracés de `google/material-design-icons` (dossier `materialsymbolsrounded`, Apache 2.0, poids 400, sans remplissage), recopiés tels quels : aucune dépendance ajoutée, aucune requête réseau. Le `viewBox` passe de `0 0 24 24` à `0 -960 960 960`, la CSS ne change pas.
 - Test `tests/icons.test.js` (vu échouer avant) : tout le sprite est en `0 -960 960 960`, tout identifiant utilisé par l'appli existe. Contrôle visuel de l'accueil et de Réglages en local ; rien vérifié sur l'appareil réel.
+
+### Manifeste PWA : raccourcis et captures — 18/12/2026
+- Audit des règles du 03/12 (mode autonome d'une PWA) : le manifeste n'avait ni raccourcis ni captures. Ajoutés : appui long sur l'icône → Progression ou Réglages ; trois captures étroites (À voir sombre, fiche, Progression) pour l'aperçu d'installation d'Android.
+- Les captures sont celles du README (`npm run screenshots`, 780 × 1688, mesurées), copiées au déploiement sous `captures/` par `pages.yml` : pas de doublon dans le dépôt. Pas d'`orientation` (portrait et paysage servent), pas de capture large (aucune n'existe).
+- Test `tests/pwa.test.js` (vu échouer avant) : raccourcis dans la portée, captures présentes avec leur vraie taille, copie au déploiement. Rien vérifié sur l'appareil réel.
