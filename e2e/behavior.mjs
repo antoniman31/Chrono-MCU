@@ -640,7 +640,8 @@ await scenario('synchronisation du catalogue : lien GitHub, jeton, lancement et 
 });
 
 await scenario('titre à venir : menu, ignorer / ne plus ignorer, badge, filtre, fiche', async (page) => {
-  const id = 'avengers-doomsday';
+  // Le premier film encore à venir du catalogue, pas un titre nommé : le robot de synchronisation le fait passer à « sorti » le jour de sa sortie (CI rouge le 18/12/2026 avec Doomsday)
+  const id = require('../data/mcu.json').find((t) => t.upcoming && t.type === 'film').id;
   const row = () => page.locator(`li.item:has([data-fk="open:${id}"])`);
   check(await row().locator('.item-menu').count() === 1, 'un titre à venir doit avoir un menu d\'actions');
   check(await row().locator('[data-fk^="cb:"]').count() === 0, 'un titre à venir n\'a pas de case à cocher');
