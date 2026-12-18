@@ -23,10 +23,11 @@ export const slugify = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLower
 
 const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
 
-// Titres « à venir » dont la date de sortie est arrivée
-export const dueUpcoming = (catalog, today) => catalog.filter((t) => t.upcoming && t.releaseDate <= today);
+// Titres « à venir » dont la date de sortie est arrivée. frDates : date de sortie en France par id (TMDB) ; un film sort parfois chez nous
+// avant la date annoncée au catalogue (Doomsday : 16/12 en France pour le 18/12), et c'est la date de France qui compte pour Antoni.
+export const dueUpcoming = (catalog, today, frDates = {}) => catalog.filter((t) => t.upcoming && (frDates[t.id] && frDates[t.id] < t.releaseDate ? frDates[t.id] : t.releaseDate) <= today);
 
-// Film sorti : durée, date en France, retire « à venir ». Null tant que TMDB n'a pas de durée (on réessaiera la semaine suivante).
+// Film sorti : durée, date en France, retire « à venir ». Null tant que TMDB n'a pas de durée (on réessaiera au prochain passage).
 export function promoteFilm(t, info, frDate) {
   if (!(info?.runtime > 0)) return null;
   const { upcoming: _upcoming, ...rest } = t;
@@ -99,7 +100,7 @@ export function newSeasons(catalog, tvEpisodesByShow, today) {
 export function renderReport({ promoted, pending, drafts, seasons, skipped }) {
   const lines = ['# Synchronisation du catalogue', ''];
   if (promoted.length) lines.push('## Titres passés de « à venir » à sortis', ...promoted.map((t) => `- ${t.title} : ${t.type === 'film' ? `${t.runtimeMin} min` : `${t.episodes.length} épisode(s)`}, marqué « à vérifier »`), '');
-  if (pending.length) lines.push('## Sortis, mais pas encore de données (réessai la semaine prochaine)', ...pending.map((t) => `- ${t}`), '');
+  if (pending.length) lines.push('## Sortis, mais pas encore de données (réessai au prochain passage)', ...pending.map((t) => `- ${t}`), '');
   if (drafts.length) lines.push('## Nouveaux titres ajoutés comme brouillons « à venir »', ...drafts.map((t) => `- ${t.title} (${t.type === 'film' ? 'film' : 'série'}, ${t.releaseDate}) : ordre chronologique à placer, phase ${t.phase} par défaut, scènes post-générique et personnages à compléter`), '');
   if (seasons.length) lines.push('## Nouvelles saisons à ajouter à la main', ...seasons.map((s) => `- ${s.show}, saison ${s.season} : ${s.episodes} épisode(s) du ${s.first} au ${s.last}`), '');
   if (skipped.length) lines.push('## Non vérifié', ...skipped.map((s) => `- ${s}`), '');
@@ -128,6 +129,8 @@ async function tvmazeSearch(title) {
 
 async function main() {
   const write = process.argv.includes('--write');
+  // --due-only : passage quotidien léger, qui ne fait que passer en « sorti » les titres dont la date (France comprise) est arrivée ; annonces et saisons restent au passage mensuel
+  const dueOnly = process.argv.includes('--due-only');
   const reportPath = process.argv.includes('--report') ? process.argv[process.argv.indexOf('--report') + 1] : null;
   const key = process.env.TMDB_API_KEY;
   const today = parisToday(); // jour de Paris, comme dans l'appli
@@ -137,14 +140,22 @@ async function main() {
   const ignored = existsSync(ignorePath) ? JSON.parse(readFileSync(ignorePath, 'utf8')).tmdbIds ?? [] : [];
   const report = { promoted: [], pending: [], drafts: [], seasons: [], skipped: [] };
 
+  // 0. Date de sortie en France des films encore à venir (TMDB) : un film peut sortir chez nous avant la date du catalogue
+  const frDates = {};
+  if (key) {
+    for (const t of catalog.filter((x) => x.upcoming && x.type === 'film' && x.tmdbId)) {
+      try { frDates[t.id] = frenchRelease((await tmdb(`/movie/${t.tmdbId}/release_dates`, {}, key)).results); } catch (e) { report.skipped.push(`${t.title} : date de France illisible (${e.message})`); }
+    }
+  }
+
   // 1. Titres à venir dont la date est passée
-  for (const due of dueUpcoming(catalog, today)) {
+  for (const due of dueUpcoming(catalog, today, frDates)) {
     const i = catalog.findIndex((t) => t.id === due.id);
     try {
       if (due.type === 'film') {
         if (!key || !due.tmdbId) { report.skipped.push(`${due.title} : durée de film demandée à TMDB (clé ou identifiant TMDB absent)`); continue; }
         const info = await tmdb(`/movie/${due.tmdbId}`, {}, key);
-        const fr = frenchRelease((await tmdb(`/movie/${due.tmdbId}/release_dates`, {}, key)).results);
+        const fr = frDates[due.id] ?? frenchRelease((await tmdb(`/movie/${due.tmdbId}/release_dates`, {}, key)).results);
         const promoted = promoteFilm(due, info, fr);
         if (promoted) { catalog[i] = promoted; report.promoted.push(promoted); } else report.pending.push(`${due.title} (TMDB n'a pas encore de durée)`);
       } else {
@@ -159,7 +170,7 @@ async function main() {
   }
 
   // 2. Nouveaux titres (TMDB) et 3. nouvelles saisons (TVmaze)
-  if (key) {
+  if (!dueOnly && key) {
     try {
       report.drafts = newCandidates({ ...(await discover(key, today)), catalog, ignored, today });
       for (const d of report.drafts) {
@@ -173,9 +184,9 @@ async function main() {
     } catch (e) {
       report.skipped.push(`Annonces TMDB : ${e.message}`);
     }
-  } else report.skipped.push('Annonces et nouveaux films : clé TMDB_API_KEY absente, seul TVmaze a été interrogé');
+  } else if (!dueOnly) report.skipped.push('Annonces et nouveaux films : clé TMDB_API_KEY absente, seul TVmaze a été interrogé');
   const shows = new Map();
-  for (const id of new Set(catalog.filter((t) => t.type === 'serie' && t.tvmazeId).map((t) => t.tvmazeId))) {
+  for (const id of dueOnly ? [] : new Set(catalog.filter((t) => t.type === 'serie' && t.tvmazeId).map((t) => t.tvmazeId))) {
     try { shows.set(id, await tvmazeAll(id)); } catch (e) { report.skipped.push(e.message); }
   }
   report.seasons = newSeasons(catalog, shows, today);
