@@ -307,3 +307,9 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - L'objectif par défaut (Doomsday) est tombé le jour de sa sortie : la carte disait « La date est passée depuis 0 jour » sans rien proposer. Elle dit maintenant « Date atteinte : aujourd'hui » (ou « hier », « il y a N jours »), garde l'objectif enregistré et propose un bouton « Choisir une nouvelle date » qui ouvre Réglages › Objectif.
 - Nouveau défaut et raccourci : Secret Wars (17/12/2027). Effet de bord assumé par Antoni : les installations sans date choisie passent d'elles-mêmes de Doomsday à Secret Wars.
 - Tests : `daysAgo` (vu échouer avant, 5 échecs sans le code), valeur par défaut, scénario e2e de la carte échue et du bouton. Rien vérifié sur l'appareil réel.
+
+### Personnages manquants — 18/12/2026
+- 12 titres n'avaient aucun personnage, donc restaient introuvables dans le filtre « Personnage ou équipe » : Shang-Chi, Moon Knight, Miss Marvel, She-Hulk, Echo, Ironheart, Wonder Man, Agatha, Punisher, Werewolf by Night, plus les équipes Quatre Fantastiques et Éternels. Le filtre passe de 18 à 30 entrées.
+- Chaque catégorie crée aussi son succès « Tout sur X » (choix d'Antoni : « 1 et 2 », lu comme filtre + succès pour tous). Avec un seul titre, les trois paliers 50, 75 et 100 % tombent d'un coup à la première coche : médailles faciles, signalé à Antoni.
+- Laissés sans personnage, par choix : What If, Secret Invasion, VisionQuest, Eyes of Wakanda, Marvel Zombies (anthologie ou rôles partagés).
+- Tests : `tests/heroes.test.js` (vu échouer avant : 2 échecs sans le code), scénario e2e du filtre Moon Knight. Titres d'épisodes : rien à écrire (Marvel Zombies n'a pas de titres officiels, ceux d'Echo sont en choctaw).
