@@ -377,6 +377,11 @@ await scenario('filtre par personnage : liste, compteur, succès par personnage'
   check(await page.locator('[data-fk="open:les-gardiens-de-la-galaxie"]').count() === 1, 'Les Gardiens de la Galaxie doit rester');
   check(await page.locator('[data-fk="open:iron-man"]').count() === 0, 'Iron Man ne doit plus apparaître');
   await page.click('#open-filters');
+  await page.selectOption('#f-hero', 'moon-knight'); // un personnage ajouté après coup : sa série doit sortir au filtre
+  await page.click('[data-fk="f-done"]');
+  check(await page.locator('[data-fk="open:moon-knight"]').count() === 1, 'Moon Knight doit apparaître avec son propre filtre');
+  check(await page.locator('[data-fk="open:iron-man"]').count() === 0, 'Iron Man ne doit pas apparaître avec le filtre Moon Knight');
+  await page.click('#open-filters');
   await page.click('[data-fk="f-reset"]');
   await page.click('[data-fk="f-done"]');
   check((await total()) === all, 'la réinitialisation doit effacer le filtre personnage');
