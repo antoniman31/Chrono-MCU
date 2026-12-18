@@ -2552,8 +2552,9 @@
     "phase": 6,
     "saga": "multiverse",
     "releaseDate": "2026-12-18",
+    "releaseDateFr": "2026-12-16",
     "chronoOrder": 68,
-    "upcoming": true,
+    "runtimeMin": 165,
     "heroes": [
       "avengers"
     ],
