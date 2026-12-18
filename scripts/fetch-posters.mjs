@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { orderTitle } from './shared.mjs';
+import { orderTitle, strictestAge } from './shared.mjs';
 
 const API = 'https://api.themoviedb.org/3';
 export function searchQuery(title) {
@@ -67,6 +67,12 @@ export function frenchRelease(results) {
     if (dates.length) return dates[0];
   }
   return null;
+}
+
+// Classification en France d'un film (réponse de /movie/{id}/release_dates) : la plus stricte des certifications renseignées
+export function frenchAgeRating(results) {
+  const fr = (results ?? []).find((r) => r.iso_3166_1 === 'FR');
+  return strictestAge((fr?.release_dates ?? []).map((d) => d.certification));
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

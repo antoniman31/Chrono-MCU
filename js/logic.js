@@ -168,6 +168,9 @@ const DAY_MS = 86_400_000;
 const dayNumber = (s) => Math.floor(Date.parse(`${s}T00:00:00Z`) / DAY_MS);
 const fromDayNumber = (n) => new Date(n * DAY_MS).toISOString().slice(0, 10);
 
+// Classification française affichée dans la fiche : « tout public » ou « 12+ »
+export const ageLabel = (rating) => (!rating ? null : rating === 'TP' ? 'tout public' : `${rating}+`);
+
 // Quand l'objectif est échu, « il y a 0 jour » serait faux : le jour même se dit « aujourd'hui ».
 export const daysAgo = (n) => (n <= 0 ? 'aujourd\'hui' : n === 1 ? 'hier' : `il y a ${n} jours`);
 

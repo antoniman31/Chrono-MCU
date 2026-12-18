@@ -3,7 +3,7 @@ import { categoryLabel, ignoreInfo } from '../categories.js?v=__BUILD__';
 import { formatShort, h, icon, hours, today } from './dom.js?v=__BUILD__';
 import { btn, checkbox, posterImg, titleBadges } from './parts.js?v=__BUILD__';
 import { attachPageSwipe, attachSwipe, swipeBackground } from './swipe.js?v=__BUILD__';
-import { isReleased, releaseDay } from '../logic.js?v=__BUILD__';
+import { ageLabel, isReleased, releaseDay } from '../logic.js?v=__BUILD__';
 import { hasSpoilers, hideEpisodeTitle, hideSummary } from '../spoilers.js?v=__BUILD__';
 
 // Mode sans spoiler : titres dont les spoilers sont affichés dans la fiche (jusqu'au rechargement) et résumés dépliés (« Voir plus »)
@@ -34,9 +34,10 @@ const filmDates = (t) => {
 export function metaLine(t) {
   const year = t.releaseDate.slice(0, 4);
   if (t.upcoming) return `${t.type === 'serie' ? 'Série' : 'Film'} · sortie prévue le ${formatShort(t.releaseDate)} · phase ${t.phase}`;
-  if (t.type === 'film') return `Film · ${filmDates(t)} · ${hours(t.runtimeMin)} · phase ${t.phase}`;
+  const age = ageLabel(t.ageRating);
+  if (t.type === 'film') return ['Film', filmDates(t), age, hours(t.runtimeMin), `phase ${t.phase}`].filter(Boolean).join(' · ');
   const total = t.episodes.reduce((sum, e) => sum + e.runtimeMin, 0);
-  return `Série · ${year} · ${t.episodes.length} ép. · ${hours(total)} · phase ${t.phase}`;
+  return ['Série', year, age, `${t.episodes.length} ép.`, hours(total), `phase ${t.phase}`].filter(Boolean).join(' · ');
 }
 
 // Films ayant plusieurs versions : une seule case « vu », mais la durée et les scènes comptées suivent la version choisie

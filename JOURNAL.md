@@ -332,3 +332,9 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 
 ### The Marvels sur Disney+ France — 18/12/2026
 - `disneyPlusDateFr` de The Marvels : 11/04/2025. Source unique : Dexerto (« disponible à partir du 11 avril 2025 », page mise à jour le 09/04/2025, ce qui est antérieur à la date annoncée). Cohérent avec les 17 mois de la chronologie des médias après la sortie du 08/11/2023, mais non recoupé : Antoni a accepté de l'écrire avec cette mention. Rien vérifié sur l'appareil réel.
+
+### Classification d'âge française — 18/12/2026
+- Champ `ageRating` (`TP`, `10`, `12`, `16`, `18`) : la plus stricte des classifications du bloc France de TMDB (`release_dates` pour les films, `content_ratings` pour les séries), pour ne jamais afficher plus permissif que la plus sévère. Affichée dans la ligne de méta de la fiche (« 12+ », « tout public »), pas dans la liste, sans filtre.
+- 65 titres renseignés ; sans classification chez TMDB, donc sans champ : I Am Groot (saisons 1 et 2), Miss Marvel, VisionQuest, Avengers : Secret Wars.
+- Le robot enregistre la classification d'un film qu'il promeut ; elle reste `verified: false` comme le reste de la fiche. Valeur inconnue refusée par `npm run validate`.
+- Test `tests/age-rating.test.js` (vu échouer avant : l'export `ageLabel` n'existait pas).

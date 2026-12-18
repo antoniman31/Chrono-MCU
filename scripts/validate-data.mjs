@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { HERO_IDS } from '../js/heroes.js';
+import { AGE_RATINGS } from './shared.mjs';
 
 const isDate = (s) =>
   typeof s === 'string' &&
@@ -51,6 +52,7 @@ export function validate(data) {
     }
     if ('overview' in t && !(isText(t.overview) && t.overview.length <= 400)) errors.push(`${at}: overview doit être un texte de 400 caractères maximum`);
     if ('releaseDateFr' in t && !(t.type === 'film' && isDate(t.releaseDateFr))) errors.push(`${at}: releaseDateFr réservé aux films (date valide)`);
+    if ('ageRating' in t && !AGE_RATINGS.includes(t.ageRating)) errors.push(`${at}: ageRating doit être l'un de ${AGE_RATINGS.join(', ')}`);
     if ('disneyPlusDateFr' in t) {
       if (!(t.type === 'film' && isDate(t.disneyPlusDateFr))) errors.push(`${at}: disneyPlusDateFr réservé aux films (date valide)`);
       else if (t.releaseDateFr && t.disneyPlusDateFr < t.releaseDateFr) errors.push(`${at}: disneyPlusDateFr ne peut pas précéder la sortie en salle (releaseDateFr)`);

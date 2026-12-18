@@ -6,7 +6,7 @@
 // dans le fichier donné par --report. La clé TMDB (variable TMDB_API_KEY) est facultative : sans elle, seul TVmaze est utilisé.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { frenchRelease, seasonNumber, shortOverview, tmdb } from './fetch-posters.mjs';
+import { frenchAgeRating, frenchRelease, seasonNumber, shortOverview, tmdb } from './fetch-posters.mjs';
 import { isComplete, tvmazeEpisodes } from './check-data.mjs';
 import { orderTitle } from './shared.mjs';
 import { parisToday } from '../js/paris.js';
@@ -42,11 +42,12 @@ export const needDisneyPlus = (catalog) => catalog.filter((t) => t.type === 'fil
 export const disneyPlusVerdict = (film, today) => (daysBetween(film.releaseDateFr, today) <= DISNEY_PLUS_WINDOW_DAYS ? 'write' : 'manual');
 
 // Film sorti : durée, date en France, retire « à venir ». Null tant que TMDB n'a pas de durée (on réessaiera au prochain passage).
-export function promoteFilm(t, info, frDate) {
+export function promoteFilm(t, info, frDate, ageRating = null) {
   if (!(info?.runtime > 0)) return null;
   const { upcoming: _upcoming, ...rest } = t;
   const out = { ...rest, runtimeMin: info.runtime, verified: false };
   if (frDate) out.releaseDateFr = frDate;
+  if (ageRating) out.ageRating = ageRating;
   return out;
 }
 
@@ -171,8 +172,8 @@ async function main() {
       if (due.type === 'film') {
         if (!key || !due.tmdbId) { report.skipped.push(`${due.title} : durée de film demandée à TMDB (clé ou identifiant TMDB absent)`); continue; }
         const info = await tmdb(`/movie/${due.tmdbId}`, {}, key);
-        const fr = frDates[due.id] ?? frenchRelease((await tmdb(`/movie/${due.tmdbId}/release_dates`, {}, key)).results);
-        const promoted = promoteFilm(due, info, fr);
+        const dates = (await tmdb(`/movie/${due.tmdbId}/release_dates`, {}, key)).results;
+        const promoted = promoteFilm(due, info, frDates[due.id] ?? frenchRelease(dates), frenchAgeRating(dates));
         if (promoted) { catalog[i] = promoted; report.promoted.push(promoted); } else report.pending.push(`${due.title} (TMDB n'a pas encore de durée)`);
       } else {
         const id = due.tvmazeId ?? await tvmazeSearch(due.title);
