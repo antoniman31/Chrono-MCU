@@ -294,3 +294,7 @@ Correction après la CI de la fiche de Doomsday : avec ses trois badges (« à v
 ### Dates cinéma et Disney+ France des films : champ et affichage — 18/12/2026
 
 Nouveau champ `disneyPlusDateFr` (films, validé : date valide, jamais avant `releaseDateFr`). La fiche affiche « Cinéma jj/mm/aaaa · Disney+ jj/mm/aaaa » quand on connaît les deux ; la liste garde la seule date de salle (la carte reste à 144 px) ; un film sorti seulement sur Disney+ n'affiche que « Disney+ … » (Werewolf by Night, Punisher, spécial Gardiens, renseignés ici avec leur date du catalogue). Les dates Disney+ des autres films viennent dans une PR à part, après recherche et relecture.
+
+### Dates Disney+ France de 16 films — 18/12/2026
+
+`disneyPlusDateFr` renseigné quand au moins deux sources concordent, sauf trois choisis par Antoni avec une seule source : 12 films du lancement du service, le 07/04/2020 (reporté de quinze jours par rapport au 24/03 annoncé ; listes de lancement de Superpouvoir et Watchama, Gardiens et Monde des ténèbres seulement dans la première), Infinity War le 30/04/2021 (Ayther, une seule source), Deadpool & Wolverine le 25/04/2025, Brave New World le 14/11/2025, Thunderbolts* le 30/01/2026. Les 24 autres films sortis restent vides faute de date publiée ; à remplir à la main (« environ 3 mois après » ou « 36 mois » ne sont pas des dates).
