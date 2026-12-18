@@ -112,6 +112,9 @@ export function newSeasons(catalog, tvEpisodesByShow, today) {
   return found;
 }
 
+// Estimations Disney+ dont le mois est passé sans arrivée constatée : à revoir à la main
+export const staleEstimates = (catalog, today) => catalog.filter((t) => t.disneyPlusEstimateFr && !t.disneyPlusDateFr && t.disneyPlusEstimateFr < today.slice(0, 7));
+
 // Scènes de générique d'après les mots-clés TMDB (« duringcreditsstinger » = au milieu, « aftercreditsstinger » = à la fin).
 // Données de contributeurs : jamais écrites dans le catalogue, seulement comparées pour alerter.
 export const creditsFromKeywords = (res) => {
@@ -126,11 +129,12 @@ export const creditsDiffs = (catalog, tmdbCredits) => catalog
 
 const creditsText = (c) => (c.length ? c.map((x) => (x === 'mid' ? 'milieu' : 'fin')).join(' + ') : 'aucune');
 
-export function renderReport({ promoted, pending, drafts, seasons, skipped, disney = { found: [], manual: [] }, credits = [] }) {
+export function renderReport({ promoted, pending, drafts, seasons, skipped, disney = { found: [], manual: [] }, credits = [], stale = [] }) {
   const lines = ['# Synchronisation du catalogue', ''];
   if (promoted.length) lines.push('## Titres passés de « à venir » à sortis', ...promoted.map((t) => `- ${t.title} : ${t.type === 'film' ? `${t.runtimeMin} min` : `${t.episodes.length} épisode(s)`}, marqué « à vérifier »`), '');
   if (disney.found.length) lines.push('## Arrivés sur Disney+ France (date du passage du robot)', ...disney.found.map((t) => `- ${t.title} : ${t.disneyPlusDateFr}`), '');
   if (disney.manual.length) lines.push('## Déjà sur Disney+ France, arrivée trop ancienne pour la deviner : date à saisir à la main (`disneyPlusDateFr`)', ...disney.manual.map((t) => `- ${t.title}`), '');
+  if (stale.length) lines.push('## Estimations Disney+ dont le mois est passé, sans arrivée constatée : à revoir à la main (`disneyPlusEstimateFr`)', ...stale.map((t) => `- ${t.title} : estimé ${t.disneyPlusEstimateFr}`), '');
   if (credits.length) lines.push('## Scènes de générique : TMDB et le catalogue diffèrent (à vérifier à la main, rien n\'est modifié)', ...credits.map((d) => `- ${d.title} : catalogue ${creditsText(d.ours)}, TMDB ${creditsText(d.tmdb)}`), '');
   if (pending.length) lines.push('## Sortis, mais pas encore de données (réessai au prochain passage)', ...pending.map((t) => `- ${t}`), '');
   if (drafts.length) lines.push('## Nouveaux titres ajoutés comme brouillons « à venir »', ...drafts.map((t) => `- ${t.title} (${t.type === 'film' ? 'film' : 'série'}, ${t.releaseDate}) : ordre chronologique à placer, phase ${t.phase} par défaut, scènes post-générique et personnages à compléter`), '');
@@ -170,7 +174,7 @@ async function main() {
   const ignorePath = new URL('../data/sync-ignore.json', import.meta.url);
   const catalog = JSON.parse(readFileSync(path, 'utf8'));
   const ignored = existsSync(ignorePath) ? JSON.parse(readFileSync(ignorePath, 'utf8')).tmdbIds ?? [] : [];
-  const report = { promoted: [], pending: [], drafts: [], seasons: [], skipped: [], disney: { found: [], manual: [] }, credits: [] };
+  const report = { promoted: [], pending: [], drafts: [], seasons: [], skipped: [], disney: { found: [], manual: [] }, credits: [], stale: [] };
 
   // 0. Date de sortie en France des films encore à venir (TMDB) : un film peut sortir chez nous avant la date du catalogue
   const frDates = {};
@@ -217,7 +221,8 @@ async function main() {
         if (!onDisneyPlus(await tmdb(`/movie/${t.tmdbId}/watch/providers`, {}, key))) continue;
         if (disneyPlusVerdict(t, today) === 'write') {
           const i = catalog.findIndex((x) => x.id === t.id);
-          catalog[i] = { ...t, disneyPlusDateFr: today };
+          const { disneyPlusEstimateFr: _estimation, ...sansEstimation } = t; // la vraie date remplace l'estimation
+          catalog[i] = { ...sansEstimation, disneyPlusDateFr: today };
           report.disney.found.push(catalog[i]);
         } else report.disney.manual.push(t);
       } catch (e) {
@@ -225,6 +230,8 @@ async function main() {
       }
     }
   }
+
+  report.stale = staleEstimates(catalog, today);
 
   // 2. Nouveaux titres (TMDB) et 3. nouvelles saisons (TVmaze)
   if (!dueOnly && key) {

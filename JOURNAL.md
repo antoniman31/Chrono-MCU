@@ -356,3 +356,9 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Iron Man 10/05/2024 : date annoncée par Journal.re le 30/04/2024 ; l'arrivée n'a pas été constatée, et des sources de 2026 se contredisent sur sa présence au catalogue.
 - Far From Home et No Way Home restent vides : aucune source ne donne de date Disney+ (AlloCiné ne donne que des dates VOD).
 - Avengers : Secret Wars : `releaseDateFr` 15/12/2027 (Sortiraparis, source unique, sortie française repoussée) ; le robot la recontrôlera auprès de TMDB.
+
+### Estimations de l'arrivée sur Disney+ France — 18/12/2026
+- Champ `disneyPlusEstimateFr` (mois `AAAA-MM`, films) affiché « Disney+ vers sept. 2027 » dans la fiche quand `disneyPlusDateFr` est inconnue ; la vraie date l'emporte, la validation refuse les deux ensemble. Rien dans la liste.
+- Valeurs : Doomsday 2027-09 (sortie française 16/12/2026 + 9 mois, accord Disney+ de 2025, plancher théorique), Avengers : Secret Wars 2028-09 (15/12/2027 + 9 mois). Aucune annonce officielle de Disney+ : ce sont des calculs. Spider-Man : Brand New Day n'a pas d'estimation : film Sony hors accord Disney, une seule estimation trouvée (fin avril 2027).
+- Le robot retire l'estimation quand il écrit la vraie date et signale dans son rapport les estimations dont le mois est passé sans arrivée constatée. Cette suppression n'a pas de test unitaire (code du `main`).
+- Au passage : la ligne de méta d'un film à venir affiche désormais sa date française (`releaseDateFr`) quand elle existe, pas la date américaine.

@@ -53,6 +53,11 @@ export function validate(data) {
     if ('overview' in t && !(isText(t.overview) && t.overview.length <= 400)) errors.push(`${at}: overview doit être un texte de 400 caractères maximum`);
     if ('releaseDateFr' in t && !(t.type === 'film' && isDate(t.releaseDateFr))) errors.push(`${at}: releaseDateFr réservé aux films (date valide)`);
     if ('ageRating' in t && !AGE_RATINGS.includes(t.ageRating)) errors.push(`${at}: ageRating doit être l'un de ${AGE_RATINGS.join(', ')}`);
+    if ('disneyPlusEstimateFr' in t) {
+      // Estimation de la mise en ligne sur Disney+ France (mois seulement) : jamais en même temps que la vraie date
+      if (!(t.type === 'film' && /^\d{4}-(0[1-9]|1[0-2])$/.test(t.disneyPlusEstimateFr))) errors.push(`${at}: disneyPlusEstimateFr réservé aux films (mois AAAA-MM valide)`);
+      else if ('disneyPlusDateFr' in t) errors.push(`${at}: disneyPlusEstimateFr doit disparaître quand disneyPlusDateFr est connue`);
+    }
     if ('disneyPlusDateFr' in t) {
       if (!(t.type === 'film' && isDate(t.disneyPlusDateFr))) errors.push(`${at}: disneyPlusDateFr réservé aux films (date valide)`);
       else if (t.releaseDateFr && t.disneyPlusDateFr < t.releaseDateFr) errors.push(`${at}: disneyPlusDateFr ne peut pas précéder la sortie en salle (releaseDateFr)`);
