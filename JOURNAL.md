@@ -272,3 +272,7 @@ Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 654227
 ### Horloge figée dans les scénarios e2e — 18/12/2026
 
 La CI de toutes les PR est passée au rouge le 18/12/2026 : jour de sortie de Doomsday et date d'objectif par défaut, donc plus de titre « à venir » à cette date ni de semaines restantes (scénarios « titre à venir » et « objectif »). Cause : les scénarios de `e2e/behavior.mjs` lisaient la vraie date. Chaque contexte tourne maintenant au 28/10/2026 (midi, Paris) et les jeux de départ s'en déduisent ; `tests/e2e-clock.test.js` refuse tout `Date.now()` ou `new Date()` nu dans ce fichier (vu échouer avant le correctif). Non traité ici : le comportement réel de l'appli le jour J (objectif échu).
+
+### Dates de sortie en France pour l'ordre de sortie — 18/12/2026
+
+Constat avant de coder : l'appli affichait déjà la date française des films (`releaseDateFr`, présente sur 40 des 43 films sortis ; les 3 autres sont des spéciaux Disney+ dont la date du catalogue est celle de Disney+), mais l'ordre de sortie triait encore sur la date du catalogue. `sortTitles` utilise maintenant `releaseDay` (`releaseDateFr ?? releaseDate`, dans `js/logic.js`, repris par `filmDate`). Non touché : les dates d'épisodes (TVmaze, aucune source française par épisode) et les dates « sortie prévue » des titres à venir (annonces).

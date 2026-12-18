@@ -18,7 +18,7 @@ Interface Material 3 : barre de navigation en bas sur téléphone, rail latéral
 
 **À voir**
 - Onglets Tout / Films / Séries, recherche sans accents, filtres (statut, personnage ou équipe, ignorés, scène après le générique, durée).
-- Ordre chronologique ou de sortie. En ordre de sortie : barre des phases (frise de six ronds, anneau vert = part vue, saga et chiffres de la phase dessous) et regroupement par phase.
+- Ordre chronologique ou de sortie (dates de sortie en France quand le catalogue les donne : films). En ordre de sortie : barre des phases (frise de six ronds, anneau vert = part vue, saga et chiffres de la phase dessous) et regroupement par phase.
 - « Prochain à voir » : le titre ou l'épisode qui suit le dernier coché ; un appui ouvre la fiche, le rond à droite coche sans ouvrir. Ce qui a été sauté avant n'est jamais rappelé.
 - Cocher un film, un épisode, une série ou une phase entière ; chaque coche est annulable pendant 10 secondes.
 
