@@ -343,3 +343,8 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Au passage complet (pas au passage quotidien), le robot lit les mots-clés TMDB de chaque film sorti (`duringcreditsstinger` = milieu, `aftercreditsstinger` = fin) et liste dans son rapport les films dont les scènes diffèrent de `postCredits`. Il n'écrit rien : les mots-clés sont des données de contributeurs.
 - Écarts connus au 18/12/2026 (lecture manuelle, pas relancée par le robot) : Les Éternels, The Marvels, les deux Deadpool et Deadpool & Wolverine ; Doomsday n'a aucun mot-clé chez TMDB.
 - Test dans `tests/sync-catalog.test.js` (vu échouer avant : exports absents).
+
+### Cinq dates Disney+ France de plus — 18/12/2026
+- Les Éternels 08/11/2024 (Sortiraparis, PureBreak), Ant-Man et la Guêpe 23/07/2021 (AlloCiné, article daté du 23/07/2021), Thor : Ragnarok 30/10/2020 (Films Tous Publics, calendrier d'octobre 2020 de Journal du Geek et AVCesar).
+- Moins sûres : Les Gardiens de la Galaxie Vol. 2 26/04/2020 (Geekslands, une seule source, année déduite du lancement du 07/04/2020) ; Black Panther 19/02/2021 (bulletin de février 2021 de Disney France, « semaine du 19 », jour non confirmé).
+- Restent vides faute de source ou à cause de sources qui se contredisent : Iron Man, Black Widow, Shang-Chi, Far From Home, No Way Home, Wakanda Forever (01/06/2025 chez Sortiraparis, 12/04/2024 chez TMDB).
