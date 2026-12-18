@@ -268,3 +268,7 @@ Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 3b64bd
 ### Règles communes mises à jour — 03/12/2026
 
 Bloc commun de `CLAUDE.md` aligné sur `regles-communes` (BLOC.md, commit 654227d), par la propagation automatique.
+
+### Horloge figée dans les scénarios e2e — 18/12/2026
+
+La CI de toutes les PR est passée au rouge le 18/12/2026 : jour de sortie de Doomsday et date d'objectif par défaut, donc plus de titre « à venir » à cette date ni de semaines restantes (scénarios « titre à venir » et « objectif »). Cause : les scénarios de `e2e/behavior.mjs` lisaient la vraie date. Chaque contexte tourne maintenant au 28/10/2026 (midi, Paris) et les jeux de départ s'en déduisent ; `tests/e2e-clock.test.js` refuse tout `Date.now()` ou `new Date()` nu dans ce fichier (vu échouer avant le correctif). Non traité ici : le comportement réel de l'appli le jour J (objectif échu).
