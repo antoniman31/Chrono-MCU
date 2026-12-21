@@ -6,6 +6,20 @@ Audit complet du 28/10/2026 (tests, couverture, données comparées à TVmaze, r
 
 Statuts : **à faire**, **en cours**, **fait** (avec la PR).
 
+## À faire par Antoni (liste du 21/12/2026)
+
+L'essentiel d'abord ; le détail et les points plus anciens restent dans les sections suivantes. Dis à Claude ce qui est vu : la ligne part.
+
+- [ ] **S26, paysage** : rien ne passe sous la caméra.
+- [ ] **S26, fiches** : dates « Cinéma · Disney+ » et classification d'âge sans débordement (The Marvels, Doomsday, Deadpool &
+      Wolverine).
+- [ ] **S26, Progression** : la carte « date atteinte », et « Secret Wars » dans Réglages › Objectif.
+- [ ] **S26, texte à 200 %** : le filtre des personnages et la liste des succès.
+- [ ] **S26, après réinstallation** : l'appui long sur l'icône propose Progression et Réglages.
+- [ ] **S26 ou PC, aspect général** : icônes arrondies lisibles, espacements inchangés (#135).
+- [ ] **AI Scan** : vérifier que les cinq options sont sur Off dans les réglages de sécurité du dépôt.
+- [ ] **Branches mortes** : supprimer les anciennes branches `bot/catalog-sync-…` et Dependabot sans PR ouverte (point 19).
+
 ## Hyper urgent
 
 | # | Sujet | Effort | Statut |
