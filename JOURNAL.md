@@ -373,3 +373,7 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Marges, espacements intérieurs et écarts de `css/style.css` passent par 16 jetons `--esp-N` (229 valeurs). Au-delà de 32 px, trois réserves propres à un endroit restent écrites sur place.
 - Rendu : styles calculés comparés avant et après sur les 3 écrans, un volet ouvert et 5 tailles, affiches bloquées. Une passe complète de 23 184 éléments sans écart ; à la seconde, une vue avait deux éléments de plus (capture prise à un autre moment), les autres sans écart. Avec les affiches, un quart de pixel varie d'une passe à l'autre selon leur chargement.
 - `tests/couleurs.test.js` refuse un espacement en dur et un jeton absent ou mal nommé ; vu échouer sur l'ancien code.
+
+### Liste « À faire par Antoni » — 21/12/2026
+
+Demandée par Antoni : ses actions étaient éparpillées dans `RESTE-A-FAIRE.md`. Elles sont en tête du fichier, les plus utiles d'abord.
