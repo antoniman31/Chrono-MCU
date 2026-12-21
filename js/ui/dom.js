@@ -39,7 +39,8 @@ export const today = (now) => parisToday(now);
 export { formatDuration as hours } from '../duration.js?v=__BUILD__';
 export const formatShort = (day) => day.split('-').reverse().join('/');
 export const formatDay = (day) =>
-  new Date(`${day}T00:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  // Midi UTC lu à Paris : le même jour, quel que soit le fuseau de l'appareil.
+  new Date(`${day}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
 
 // Reconstruit une zone du DOM sans faire perdre le focus clavier à l'élément actif (repéré par data-fk).
 export function withFocusRestore(render) {

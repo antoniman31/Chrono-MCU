@@ -101,3 +101,10 @@ test('sauvegarde sans réglages (ancien export) ou avec des réglages invalides 
   assert.equal('achv' in bad, false);
   assert.deepEqual(importedPrefs(normalizeView(null), [1]), {});
 });
+
+test('saveView dit si l\'écriture a réussi (stockage plein ou refusé)', () => {
+  const plein = { setItem() { throw new Error('QuotaExceededError'); } };
+  assert.equal(saveView(plein, normalizeView(null)), false);
+  assert.equal(saveView(null, normalizeView(null)), false);
+  assert.equal(saveView({ setItem() {} }, normalizeView(null)), true);
+});
