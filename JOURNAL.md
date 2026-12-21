@@ -368,3 +368,8 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Zones sûres : `viewport-fit=cover` était posé mais seul le bas s'en écartait. En paysage, la barre latérale, le contenu et le volet de détail s'écartent maintenant de l'encoche (simulée par le protocole de Chrome dans `e2e/behavior.mjs`, pas vue sur le S26).
 - Deux messages d'erreur ramenés à une phrase ; `formatDay` lit le jour à Paris (aucun décalage constaté avant, c'est pour la règle) ; l'exception des ronds de phase à 44 px est écrite dans `CLAUDE.md`.
 - Laissé de côté : l'échelle de jetons d'espacement (155 lignes en px, mesure de l'audit).
+
+### Espacements en jetons — 21/12/2026
+- Marges, espacements intérieurs et écarts de `css/style.css` passent par 16 jetons `--esp-N` (229 valeurs). Au-delà de 32 px, trois réserves propres à un endroit restent écrites sur place.
+- Rendu : styles calculés comparés avant et après sur les 3 écrans, un volet ouvert et 5 tailles, affiches bloquées. Une passe complète de 23 184 éléments sans écart ; à la seconde, une vue avait deux éléments de plus (capture prise à un autre moment), les autres sans écart. Avec les affiches, un quart de pixel varie d'une passe à l'autre selon leur chargement.
+- `tests/couleurs.test.js` refuse un espacement en dur et un jeton absent ou mal nommé ; vu échouer sur l'ancien code.
