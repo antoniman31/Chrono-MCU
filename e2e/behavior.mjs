@@ -525,7 +525,7 @@ await brokenPage('catalogue indisponible : message en français, sans texte tech
   run: async (page) => {
     await page.waitForSelector('#message:not([hidden])');
     const text = await visibleMessage(page);
-    check(/Impossible de charger le catalogue\. Vérifie ta connexion/.test(text) && !/fetch/i.test(text), `message du catalogue inattendu : ${text}`);
+    check(/Catalogue non chargé : vérifie ta connexion/.test(text) && !/fetch/i.test(text), `message du catalogue inattendu : ${text}`);
   },
 });
 
@@ -547,6 +547,40 @@ await brokenPage('erreur inattendue après le démarrage : message discret, l\'a
     check(await page.locator('[data-fk="cb:captain-america-first-avenger"]').isChecked(), 'l\'application doit rester utilisable');
   },
 });
+
+await brokenPage('stockage plein : chaque écriture ratée se voit, le message part quand l\'écriture repasse', {
+  run: async (page) => {
+    await page.waitForSelector('body[data-ready]', { state: 'attached' });
+    await page.evaluate(() => { window.vraiSetItem = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new DOMException('plein', 'QuotaExceededError'); }; });
+    await page.click('#theme-toggle'); // réglage d'affichage seul : l'échec était avalé
+    check(/Stockage inaccessible/.test(await visibleMessage(page)), 'un réglage non enregistré doit se voir');
+    await page.evaluate(() => { document.getElementById('message').hidden = true; });
+    await page.click('[data-fk="cb:captain-america-first-avenger"]');
+    check(/Stockage inaccessible/.test(await visibleMessage(page)), 'un second échec doit se voir aussi');
+    await page.evaluate(() => { Storage.prototype.setItem = window.vraiSetItem; });
+    await page.click('#theme-toggle');
+    check(await page.locator('#message:not([hidden])').count() === 0, 'le message doit partir quand l\'écriture repasse');
+  },
+});
+
+// Encoche simulée par le protocole de Chrome (les env() valent 0 sinon) : rien d'utile ne doit passer dessous en paysage.
+await scenario('zones sûres en paysage : ni la barre latérale ni le contenu sous l\'encoche', async (page, context) => {
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { left: 44, right: 44 } });
+  // Le bouton du thème déborde de 4 px par alignement optique : c'est son icône qui compte
+  const bords = async () => page.evaluate(() => ({
+    nav: Math.min(...[...document.querySelectorAll('.nav-item')].map((e) => e.getBoundingClientRect().left)),
+    droite: Math.max(...[...document.querySelectorAll('main button, main input, #theme-toggle svg, .detail-pane > *')].filter((e) => e.getClientRects().length && !e.closest('.phase-tabs, .sr-only')).map((e) => e.getBoundingClientRect().right)),
+    large: innerWidth, defile: document.documentElement.scrollWidth,
+  }));
+  for (const width of [700, 915]) {
+    await page.setViewportSize({ width, height: 412 });
+    const b = await bords();
+    check(b.nav >= 44, `${width} px : barre latérale sous l'encoche (${b.nav})`);
+    check(b.droite <= b.large - 44 + 1, `${width} px : contenu sous l'encoche à droite (${b.droite} sur ${b.large})`);
+    check(b.defile <= b.large, `${width} px : défilement horizontal (${b.defile})`);
+  }
+}, { viewport: { width: 915, height: 412 } });
 
 await brokenPage('une affiche qui ne charge pas ne déclenche aucun message d\'erreur', {
   setup: (context) => context.route(/image\.tmdb\.org/, (route) => route.abort()),

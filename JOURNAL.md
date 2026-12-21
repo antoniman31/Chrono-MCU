@@ -362,3 +362,9 @@ Chaque passage (donc chaque jour) interroge TMDB (`/movie/{id}/watch/providers`,
 - Valeurs : Doomsday 2027-09 (sortie française 16/12/2026 + 9 mois, accord Disney+ de 2025, plancher théorique), Avengers : Secret Wars 2028-09 (15/12/2027 + 9 mois). Aucune annonce officielle de Disney+ : ce sont des calculs. Spider-Man : Brand New Day n'a pas d'estimation : film Sony hors accord Disney, une seule estimation trouvée (fin avril 2027).
 - Le robot retire l'estimation quand il écrit la vraie date et signale dans son rapport les estimations dont le mois est passé sans arrivée constatée. Cette suppression n'a pas de test unitaire (code du `main`).
 - Au passage : la ligne de méta d'un film à venir affiche désormais sa date française (`releaseDateFr`) quand elle existe, pas la date américaine.
+
+### Écritures ratées visibles, zones sûres en paysage, messages en une phrase — 21/12/2026
+- Audit du 21/12/2026. `saveView` avalait l'échec d'écriture alors que la vue porte aussi les succès et la date de la dernière sauvegarde. `reportStorage` (`js/app.js`) affiche le message tant que l'écriture échoue et le retire quand elle repasse ; avant, il ne sortait qu'une fois par session.
+- Zones sûres : `viewport-fit=cover` était posé mais seul le bas s'en écartait. En paysage, la barre latérale, le contenu et le volet de détail s'écartent maintenant de l'encoche (simulée par le protocole de Chrome dans `e2e/behavior.mjs`, pas vue sur le S26).
+- Deux messages d'erreur ramenés à une phrase ; `formatDay` lit le jour à Paris (aucun décalage constaté avant, c'est pour la règle) ; l'exception des ronds de phase à 44 px est écrite dans `CLAUDE.md`.
+- Laissé de côté : l'échelle de jetons d'espacement (155 lignes en px, mesure de l'audit).

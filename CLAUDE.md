@@ -53,4 +53,6 @@ Ce qui reste à faire : `RESTE-A-FAIRE.md` (l'audit, statut par point). L'état 
 ## Conventions
 
 - Textes de l'interface courts, en français.
+- **Exception au bloc commun (Antoni, 24/11/2026)** : les ronds de phase de Progression font 44 px sous 360 px de large ; six ronds de 48 px
+  n'y tiennent pas.
 - La reprise d'un état enregistré ou importé passe par `js/recovery.js` et `js/backup.js` (entrées non fiables).

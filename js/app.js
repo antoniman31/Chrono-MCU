@@ -58,7 +58,7 @@ const ctx = {
   versionSignature: versionTexte(BUILD.startsWith('__') ? 'locale' : BUILD, BUILD_DATE.startsWith('__') ? '' : BUILD_DATE),
 };
 
-let storageWarned = false;
+let storageFailed = false;
 let persistAsked = false;
 // Historique des actions annulables (en mémoire, jusqu'au rechargement) : { before: état d'avant, label }
 const HISTORY_MAX = 20;
@@ -100,6 +100,14 @@ function requestPersistence() {
     ctx.persisted = ok;
     if (ctx.route === 'reglages') render({ detail: false });
   }).catch(() => {});
+}
+
+// Toute écriture passe ici. Le message reste tant que l'écriture échoue et part dès qu'elle repasse : dit une seule fois par session, il
+// pouvait être recouvert par un autre et les pertes suivantes ne se voyaient plus.
+function reportStorage(ok) {
+  if (!ok) showMessage('Stockage inaccessible, rien n\'est conservé : exporte ta progression dans Réglages.', true);
+  else if (storageFailed) showMessage('');
+  storageFailed = !ok;
 }
 
 /* ---------- Message d'erreur global et snackbar ---------- */
@@ -181,7 +189,7 @@ function checkAchievements() {
   const { next, unlocked, changed } = mergeUnlocked(ctx.view.achv, evaluate(achievementInput(ctx)), today());
   if (changed) {
     ctx.view.achv = next;
-    saveView(storage, ctx.view);
+    reportStorage(saveView(storage, ctx.view));
   }
   if (!unlocked.length) return;
   // Un grand succès (palier or, saga, objectif…) mérite une feuille, sauf si une autre feuille est déjà ouverte : alors le bandeau
@@ -261,10 +269,7 @@ ctx.render = render;
 function update(next, label = null, { detail = true } = {}) {
   const before = ctx.state;
   ctx.state = next;
-  if (!saveState(storage, ctx.state) && !storageWarned) {
-    storageWarned = true;
-    showMessage('Stockage local indisponible : la progression ne sera pas conservée. Utilise l\'export dans Réglages.', true);
-  }
+  reportStorage(saveState(storage, ctx.state));
   if (label && next !== before) {
     history.push({ before, label });
     if (history.length > HISTORY_MAX) history.shift();
@@ -332,7 +337,7 @@ ctx.setFilter = (patch) => {
 };
 ctx.setView = (patch) => {
   Object.assign(ctx.view, patch);
-  saveView(storage, ctx.view);
+  reportStorage(saveView(storage, ctx.view));
   if ('theme' in patch || 'oled' in patch) applyTheme();
   render();
   if ('spoilerFree' in patch || 'goalDate' in patch) checkAchievements();
@@ -484,7 +489,7 @@ ctx.openResetAchievements = (opener) => openSheet({ title: 'Réinitialiser les s
 ctx.resetAchievements = () => {
   closeSheet();
   ctx.view.achv = {};
-  saveView(storage, ctx.view);
+  reportStorage(saveView(storage, ctx.view));
   render({ detail: false });
   checkAchievements();
 };
@@ -539,7 +544,7 @@ async function main() {
   } catch (e) {
     console.error('Catalogue indisponible :', e);
     $('theme-toggle').hidden = true; // sans catalogue, le bouton n'est pas branché : on ne montre pas une commande muette
-    showMessage('Impossible de charger le catalogue. Vérifie ta connexion, puis recharge la page.', true);
+    showMessage('Catalogue non chargé : vérifie ta connexion, puis recharge la page.', true);
     return;
   }
   ctx.byId = new Map(ctx.allTitles.map((t) => [t.id, t]));

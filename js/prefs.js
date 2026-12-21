@@ -75,10 +75,12 @@ export function loadView(storage) {
   }
 }
 
+// Dit si l'écriture a réussi : la vue porte aussi les succès obtenus et la date de la dernière sauvegarde, dont la perte doit se voir.
 export function saveView(storage, view) {
   try {
-    storage?.setItem(VIEW_KEY, JSON.stringify(view));
+    storage.setItem(VIEW_KEY, JSON.stringify(view));
+    return true;
   } catch {
-    /* préférence d'affichage: sans importance si elle n'est pas conservée */
+    return false;
   }
 }
