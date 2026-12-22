@@ -17,7 +17,6 @@ L'essentiel d'abord ; le détail et les points plus anciens restent dans les sec
 - [ ] **S26, texte à 200 %** : le filtre des personnages et la liste des succès.
 - [ ] **S26, après réinstallation** : l'appui long sur l'icône propose Progression et Réglages.
 - [ ] **S26 ou PC, aspect général** : icônes arrondies lisibles, espacements inchangés (#135).
-- [ ] **AI Scan** : vérifier que les cinq options sont sur Off dans les réglages de sécurité du dépôt.
 - [ ] **Branches mortes** : supprimer les anciennes branches `bot/catalog-sync-…` et Dependabot sans PR ouverte (point 19).
 
 ## Hyper urgent
